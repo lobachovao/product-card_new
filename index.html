@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сосиски для хот-догів «Прем’єра» — Mr.Grill</title>
+<link rel="preload" href="assets/fonts/GOTHIC.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/GOTHICB.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'MrGothic';src:url(assets/fonts/GOTHIC.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'MrGothic';src:url(assets/fonts/GOTHICB.woff2) format('woff2');font-weight:700;font-display:swap}
+/* висота першого блоку = висота фото */
+:root{--top-h:clamp(440px,calc(100vh - var(--header-h) - 68px),763px)}
+:root{
+  --accent:#ED1C24;--accent-soft:#FDE8E9;
+  --ink:#0D0802;--ink-2:#6F6B67;--ink-3:#949290;--ink-4:#B8B6B4;
+  --bg:#F5F4F3;--surface:#fff;--line:#D4D2D0;--line-2:#D4D2D0;
+  --green:#009345;--green-soft:rgba(0,147,69,.1);--footer:#0D0802;--gold:#ECB35D;
+  --r-l:12px;--r-s:5px;--r-btn:6px;
+  /* шкала шрифтів сайту: 11 · 12 · 14 · 16 · 20 · 24 · 40 */
+  --fs-2xs:11px;--fs-xs:12px;--fs-s:14px;--fs-m:16px;--fs-l:20px;--fs-xl:24px;--fs-3xl:40px;
+  /* міжрядковий: 1.15 базовий · 1.36 (14/19) для назв і тексту в кілька рядків */
+  --lh:1.15;--lh-t:1.36;
+  /* висоти контролів: 56 основна кнопка · 48 вибір/другорядна · 44 іконка */
+  --h-btn:56px;--h-ctl:48px;--h-ic:44px;
+  --container:1600px;--gutter:40px;--header-h:88px;
+  --shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);
+  --font:'MrGothic',gothic,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:var(--fs-m);color:var(--ink);background:var(--bg);line-height:var(--lh);-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.container{max-width:var(--container);margin:0 auto;padding:0 var(--gutter)}
+.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.card{background:var(--surface);border-radius:var(--r-l)}
+.upper{text-transform:uppercase}
+.brand{text-transform:none}
+
+/* ---------- HEADER (розміри, відступи й кольори з mrgrill.ua) ---------- */
+.header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,.1)}
+.header svg{fill:currentColor;flex:none;display:block}
+.header__wrapper{display:flex;align-items:center;width:100%;max-width:1920px;height:var(--header-h);margin:0 auto;padding:0 20px}
+.header__logo{flex:none;margin-left:10px;color:var(--accent)}
+.header__logo svg{width:130px;height:68px}
+.header__catalog{display:flex;flex:none;gap:10px;margin-left:37px}
+.header__menu{display:flex;min-width:0;margin-left:10px}
+.header__additional{display:flex;align-items:center;flex:none;margin-left:auto}
+.header__info{display:flex;align-items:center}
+.header__actions{display:flex;align-items:center;margin-left:20px}
+.sq{position:relative;display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border:1px solid transparent;border-radius:var(--r-btn);color:var(--ink);transition:color .2s,border-color .2s}
+.sq:hover{color:var(--accent);border-color:rgba(13,8,2,.2)}
+.sq.plain:hover{border-color:transparent}
+.sq.line{border-color:rgba(13,8,2,.2)}
+.h-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 20px;border:1px solid rgba(13,8,2,.2);border-radius:var(--r-btn);font-size:14px;line-height:1;font-weight:700;text-transform:uppercase;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.h-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.h-btn.red{background:var(--accent);border-color:var(--accent);color:#fff}
+.h-btn.red svg:last-child{margin-left:10px}
+.h-btn.red:hover{background:#fff;color:var(--ink)}
+.menu__link{display:flex;align-items:center;padding:7.5px 10px;font-size:14px;font-weight:700;text-transform:uppercase;text-align:center;transition:color .2s}
+.menu__link:hover{color:var(--accent)}
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:4px;font-weight:700;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.dd-b:hover{color:var(--accent)}
+.dd-c{position:absolute;z-index:2;background:#fff;border-radius:var(--r-btn);box-shadow:0 4px 8px rgba(0,0,0,.15);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.dd.open .dd-c{opacity:1;visibility:visible}
+.dd.tel{margin-top:2px;font-size:18px}
+.dd.tel .dd-c{top:-34px;right:0;width:320px;padding:20px 20px 30px;font-size:14px}
+.cb-top{display:flex}
+.cb-ic{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#E9E8E7}
+.cb-in{padding:14px 0 0 20px}
+.cb-in a{font-size:18px;font-weight:700;transition:color .2s}
+.cb-in a:hover{color:var(--accent)}
+.cb-in span{display:block;margin-top:5px}
+.cb-in a+span{margin-top:13px}
+.cb-or{display:flex;align-items:center;gap:13px;margin:24px 0 25px;color:var(--ink-3)}
+.cb-or::before,.cb-or::after{content:"";flex:1;height:1px;background:var(--ink-3)}
+.dd.tel .btn{width:100%}
+.dd.lang{margin-left:20px;font-size:14px}
+.dd.lang .dd-c{top:50%;left:50%;transform:translate(-50%,-50%)}
+.dd.lang .dd-c>*{display:block;width:100%;padding:8px 10px;font-size:13px;font-weight:700;text-align:center;color:var(--ink-3);transition:color .2s}
+.dd.lang .dd-c>.on{color:var(--ink)}
+.dd.lang .dd-c>a:hover{color:var(--accent)}
+.badge{position:absolute;top:4px;right:5px;display:flex;align-items:center;justify-content:center;min-width:22px;height:19px;padding:2px 4px;border-radius:40px;background:var(--accent);color:#fff;font-size:var(--fs-xs);font-weight:700;transform:scale(0);transition:transform .25s}
+.badge.show{transform:scale(1)}
+.badge.bump.show{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.4)}}
+@media (min-width:1560px){.h-biz-s{display:none}}
+@media (max-width:1559px){.h-biz{display:none}.menu__link{padding:7.5px 8px}}
+@media (max-width:1439px){.header__menu{display:none}}
+@media (max-width:1023px){
+  :root{--header-h:56px}
+  .header__wrapper{padding:0 10px}
+  .header__logo svg{width:91px;height:48px}
+  .header__catalog,.header__info,.header__actions .fav-l{display:none}
+  .sq.plain{width:40px;height:40px}
+  .badge{min-width:21px;height:17px;font-size:var(--fs-2xs)}
+}
+
+/* ---------- BREADCRUMBS ---------- */
+.crumbs{display:flex;align-items:center;font-size:var(--fs-xs);font-weight:700;line-height:var(--lh);color:var(--ink);padding:16px 0 18px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.crumbs::-webkit-scrollbar{display:none}
+.crumbs a,.crumbs span{flex:none}
+.crumbs a{transition:color .2s}
+.crumbs a:hover{color:var(--accent)}
+.crumbs .sep{flex:none;width:6px;height:9px;margin:0 7px 0 10px;opacity:.2;fill:currentColor}
+.crumbs [aria-current]{opacity:.2;cursor:default}
+
+/* ---------- TOP: 3 колонки ---------- */
+.top{display:grid;grid-template-columns:minmax(0,540fr) minmax(0,470fr) minmax(0,292fr);grid-template-rows:var(--top-h);gap:29px;align-items:start}
+.top>.col{height:var(--top-h)}
+.top>.col:first-child{display:flex;flex-direction:column}
+/* картки тягнуться до нижньої межі фото */
+.top>.col.scrolly{display:flex;flex-direction:column;gap:12px}
+.top>.col.scrolly>*{flex:none}
+.buy{flex:1 0 auto!important;display:flex;flex-direction:column}
+.buy .more-info{margin-top:auto}
+@media (min-width:1025px) and (max-height:680px){.buy{padding-top:12px;padding-bottom:12px}.buy .lbl{margin:14px 0 8px}.buy .p-rate{margin-top:4px}.buy .price-kg{margin-top:2px}.more-info button{height:44px}}.buy .cta{margin-bottom:var(--g)}
+
+.side-extra{flex:1 0 auto!important;display:flex;flex-direction:column}
+.perks-card{flex:1 0 auto;display:flex}
+.perks-card .perks{flex:1;align-content:start;gap:18px}
+.scrolly{overflow-y:auto;align-content:start;padding:0 6px 0 0;margin-right:-6px;scrollbar-width:thin;scrollbar-color:transparent transparent;transition:scrollbar-color .2s}
+.scrolly:hover{scrollbar-color:var(--line-2) transparent}
+.scrolly::-webkit-scrollbar{width:4px}
+.scrolly::-webkit-scrollbar-thumb{background:transparent;border-radius:2px}
+.scrolly:hover::-webkit-scrollbar-thumb{background:var(--line-2)}
+.scrolly.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 48px),transparent);mask-image:linear-gradient(#000 calc(100% - 48px),transparent)}
+.col{display:grid;gap:12px;min-width:0}
+
+/* галерея */
+.gallery{position:relative;padding:20px 20px 18px;display:flex;flex-direction:column;flex:1;min-height:0}
+.g-fav{position:absolute;top:18px;right:18px;z-index:3}
+.g-stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:var(--r-s);touch-action:pan-y}
+.g-track{display:flex;height:100%;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.g-slide{flex:0 0 100%;height:100%;display:grid;place-items:center;grid-template-rows:minmax(0,1fr);padding:10px 40px;position:relative;min-height:0}
+.g-slide.v{padding:10px}
+.g-slide img{height:100%;width:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.g-video{width:100%;display:grid;gap:14px;text-align:center}
+.g-video .fr{position:relative;display:block;width:min(100%,calc((var(--top-h) - 230px)*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:var(--r-btn);overflow:hidden;background:#140E0A}
+.g-video img{object-fit:cover;cursor:pointer}
+.g-video .play{position:absolute;inset:0;display:grid;place-items:center}
+.g-video .play i{width:80px;height:80px;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(237,28,36,.7);transition:transform .2s}
+.g-video:hover .play i{transform:scale(1.08)}
+.g-video .cap{font-weight:700;font-size:var(--fs-m)}
+.g-video .cap small{display:block;margin-top:4px;font-weight:400;font-size:var(--fs-s)}
+.g-arrow{position:absolute;top:50%;transform:translateY(-50%);width:68px;height:48px;border-radius:48px;background:#fff;border:1px solid var(--line-2);display:grid;place-items:center;z-index:2;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+.g-arrow:hover,.g-zoom:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.g-arrow:disabled{opacity:0;pointer-events:none}
+.g-arrow.prev{left:8px}.g-arrow.next{right:8px}
+.g-thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px;flex:none}
+.g-thumb{width:58px;height:46px;border-radius:var(--r-btn);border:1px solid var(--line-2);overflow:hidden;background:#fff;position:relative;transition:border-color .2s}
+.g-thumb img{width:100%;height:100%;object-fit:cover}
+.g-thumb.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.g-thumb.vid::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ED1C24' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/20px no-repeat}
+.g-dots{display:none;gap:6px;justify-content:center;margin-top:14px}
+.g-dots i{width:8px;height:8px;border-radius:4px;background:var(--line-2);transition:width .25s,background .25s}
+.g-dots i.on{width:20px;background:var(--accent)}
+
+/* сердечко */
+.fav{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);transition:transform .2s}
+.fav .icon{width:22px;height:22px;stroke-width:1.5}
+.fav.on{color:var(--accent)}
+.fav.on .icon{fill:var(--accent)}
+.fav:active{transform:scale(.85)}
+
+/* покупка */
+.buy{box-shadow:none;--g:clamp(10px,calc(9vh - 49px),40px);padding:calc(var(--g) + 3px) 26px}
+.p-title{font-size:var(--fs-xl);line-height:var(--lh);font-weight:700}
+.p-rate{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:var(--fs-s);color:var(--ink-3)}
+.p-rate:hover{color:var(--ink)}
+.stars{display:inline-flex;gap:1px;color:var(--ink)}
+.stars svg{width:14px;height:14px}
+.p-price{margin-top:var(--g);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.p-price .stock{margin-top:2px}
+.p-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.p-meta .p-rate{margin:0}
+.p-meta .stock{height:26px}
+.price-sub{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px}
+.price-sub .stock{height:28px}
+.price-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price-old{font-size:var(--fs-s);color:var(--ink-3);text-decoration:line-through}
+.price-now{font-size:var(--fs-xl);font-weight:700;color:var(--ink);line-height:var(--lh)}
+.price-kg{display:block;margin-top:4px;font-size:var(--fs-s);white-space:nowrap}
+.stock{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border-radius:var(--r-l);background:var(--green-soft);font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
+.stock i{width:16px;height:16px;border-radius:var(--r-s);background:var(--green);display:grid;place-items:center}
+.stock i svg{width:11px;height:11px;stroke:#fff;stroke-width:3}
+.lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:var(--g,14px) 0 10px}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.size{height:clamp(46px,calc(5vh + 13px),var(--h-btn));gap:2px;border-radius:var(--r-btn);border:1px solid #fff;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
+.size b{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;line-height:var(--lh)}
+.size small{font-size:var(--fs-xs)}
+.size:not(.on):hover{border-color:var(--line-2)}
+.size.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.packs{display:grid;gap:10px}
+.pack{height:44px;border-radius:var(--r-btn);border:1px solid var(--line);background:#fff;display:flex;align-items:center;gap:14px;padding:0 16px;text-align:left;transition:border-color .2s}
+.pack:not(.on):hover{border-color:var(--ink-3)}
+.pack .rad{width:20px;height:20px;border-radius:50%;border:1px solid var(--line-2);flex:none;transition:border .2s}
+.pack.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pack.on .rad{border:5px solid var(--accent)}
+.pack b{text-transform:uppercase;font-size:var(--fs-s)}
+.pack small{font-size:var(--fs-xs);margin-left:6px}
+.pack .pp{margin-left:auto;font-weight:700;font-size:var(--fs-s);white-space:nowrap}
+.cta{display:grid;grid-template-columns:136px 1fr;gap:12px;margin-top:var(--g)}
+.qty{height:var(--h-btn);border:1px solid var(--line);background:#fff;border-radius:var(--r-btn);display:flex;align-items:center;justify-content:space-between}
+.qty button{width:var(--h-ic);height:100%;font-size:var(--fs-l);display:grid;place-items:center}
+.qty button:disabled{color:var(--ink-4);cursor:default}
+.qty output{font-weight:700;font-size:var(--fs-m);min-width:28px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:var(--h-btn);padding:0 22px;border:1px solid transparent;border-radius:var(--r-btn);font-weight:700;font-size:var(--fs-m);line-height:1;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.btn .icon{width:22px;height:22px}
+.btn-red{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-red.done{background:var(--green);border-color:var(--green)}
+.btn-dark{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (hover:hover){
+  .btn-red:hover{background:#fff;color:var(--ink)}
+  .btn-dark:hover{background:var(--accent);border-color:var(--accent)}
+}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+
+/* інфо-блоки */
+.info{padding:24px}
+.info-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.info-h h2{font-size:var(--fs-m);font-weight:700;text-transform:uppercase}
+.link{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.link:hover{color:var(--ink)}
+.specs{display:grid;gap:10px}
+.spec{display:flex;justify-content:space-between;gap:16px;font-size:var(--fs-s)}
+.spec span{color:var(--ink-3)}
+.spec b{font-weight:400;text-align:right}
+.desc{font-size:var(--fs-s);color:var(--ink-3);line-height:var(--lh-t);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+
+/* колонка "знадобиться" */
+.need-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.need-h h2{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chev-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;transition:background .2s}
+.chev-btn:hover{background:#fff}
+.need-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.mini{position:relative;background:#fff;border-radius:var(--r-btn);padding:14px;display:flex;flex-direction:column;min-height:240px;box-shadow:var(--shadow);transition:box-shadow .2s}
+.mini:hover{box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.mini .fav{position:absolute;top:2px;right:2px;z-index:2}
+.mini .im{height:110px;display:grid;place-items:center;margin-bottom:12px}
+.mini .im img{max-height:110px;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.mini h3{font-size:var(--fs-s);font-weight:700;text-transform:uppercase;line-height:var(--lh-t);flex:none;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.mini .pr{font-size:var(--fs-s);font-weight:700;color:var(--accent)}
+.mini .pr.ink{color:var(--ink)}
+.cart-ic{width:44px;height:44px;margin:-6px -8px -6px 0;display:grid;place-items:center;color:var(--accent);border-radius:var(--r-btn);transition:background .2s}
+.cart-ic:hover{background:var(--accent-soft)}
+.cart-ic.done{color:var(--green)}
+.promo{position:relative;display:block;aspect-ratio:2000/378;border-radius:var(--r-l);overflow:hidden;background:#000;color:#fff}
+.promo .pic,.promo img{display:block;width:100%;height:100%}
+.promo img{object-fit:cover}
+.promo .tx{display:none}
+.perks{display:grid;gap:14px;margin-top:12px}
+.perk{display:flex;gap:14px;align-items:center;font-size:var(--fs-s);font-weight:700;line-height:var(--lh-t);color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.perk .icon{width:22px;height:22px;flex:none;stroke-width:1.5;color:var(--ink)}
+.perk:hover{text-decoration-color:currentColor}
+.perk:hover{color:var(--accent)}
+
+/* ---------- СЕКЦІЇ ---------- */
+.sec{padding-top:60px}
+.sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:16px}
+.sec-h h2{font-size:var(--fs-xl);font-weight:700;text-transform:uppercase}
+.arrows{display:flex;border:1px solid var(--line-2);border-radius:48px;overflow:hidden}
+.arrows button{width:42px;height:38px;display:grid;place-items:center;transition:color .2s}
+.arrows button:disabled{color:var(--ink-4);cursor:default}
+.arrows button:not(:disabled):hover{color:var(--accent)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 50px)/6);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0 36px;margin-bottom:-24px}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+/* картка товару = card-item із mrgrill.ua; до 1024px — її мобільний варіант */
+.pc{position:relative;background:#fff;border-radius:var(--r-btn);display:flex;flex-direction:column;box-shadow:var(--shadow);transition:box-shadow .2s}
+.pc .fav{position:absolute;top:0;right:0;z-index:2;width:40px;height:40px}
+.pc .fav .icon{width:15px;height:15px}
+.pc .fav:not(.on),.seen .fav:not(.on){color:var(--ink-3)}
+.pc .im{position:relative;flex:none;aspect-ratio:228/179}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;padding:16px 14px 12px;object-fit:contain;mix-blend-mode:multiply}
+.pc .pb{position:absolute;right:10px;bottom:0;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 10px 15px rgba(50,25,26,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:18px;line-height:var(--lh);transition:color .2s}
+.pc .pb>span{display:flex}
+.pc .pb sup{font-size:8px;margin:2px 0 0 1px;align-self:flex-start;text-decoration:underline;text-underline-offset:2px}
+.pc .pb small{font-size:9px}
+.pc .bd{flex:1;display:flex;flex-direction:column;padding:10px}
+.pc h3{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;line-height:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.pc .meta{font-size:var(--fs-2xs);margin:7px 0 24px}
+.pc .add{margin-top:auto;width:100%;height:32px;border:1px solid var(--line-2);border-radius:var(--r-btn);display:flex;align-items:center;justify-content:center;gap:16px;font-weight:700;font-size:var(--fs-xs);line-height:1;text-transform:uppercase;transition:background .2s,color .2s,border-color .2s}
+.pc .add .icon{color:var(--accent)}
+.pc .add.done,.pc .add.done .icon{color:var(--green)}
+@media (min-width:1024px){
+  .pc .fav .icon{width:19px;height:19px}
+  .pc .pb{width:72px;height:72px;font-size:var(--fs-l)}
+  .pc .pb sup{font-size:var(--fs-2xs);margin-top:3px}
+  .pc .pb small{font-size:var(--fs-2xs)}
+  .pc .bd{padding:10px 14px 14px}
+  .pc h3{font-size:var(--fs-s);line-height:19px}
+  .pc .meta{font-size:var(--fs-xs);margin-bottom:33px}
+  .pc .add{height:var(--h-ctl);border-color:transparent;gap:20px;font-size:var(--fs-s)}
+  .pc:hover{box-shadow:0 8px 32px rgba(0,0,0,.15)}
+  .pc:hover .fav:not(.on),.seen .mini:hover .fav:not(.on){color:var(--ink)}
+  .pc:hover .pb{color:var(--accent)}
+  .pc:hover .add:not(.done){border-color:rgba(13,8,2,.2)}
+  .pc .add:not(.done):hover,.pc .add:not(.done):hover .icon{background:var(--accent);border-color:var(--accent);color:#fff}
+}
+
+/* відгуки */
+.reviews{display:grid;grid-template-columns:328px 1fr;gap:30px}
+.score{display:flex;align-items:center;gap:10px}
+.score b{background:var(--ink);color:#fff;font-size:var(--fs-xl);height:48px;padding:0 20px;display:grid;place-items:center;border-radius:var(--r-btn)}
+.score .stars svg{width:28px;height:28px}
+.based{margin:10px 0 30px;font-size:var(--fs-m)}
+.rv{padding:0 0 20px;border-bottom:1px solid var(--line-2);margin-bottom:20px}
+.rv-top{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:var(--fs-m)}
+.rv-top time{font-weight:400;color:var(--ink-3);font-size:var(--fs-s)}
+.rv .stars{margin:8px 0 10px}
+.rv p{font-size:var(--fs-s);line-height:var(--lh-t);max-width:1160px}
+.rv p.clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv .more{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;text-decoration:underline;margin-top:10px;color:var(--ink-3)}
+.rv .more:hover{color:var(--ink)}
+.rv.new{animation:fadein .6s}
+@keyframes fadein{from{opacity:0;transform:translateY(10px)}}
+.more-rv{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-m);font-weight:700;text-transform:uppercase}
+.more-rv:hover{color:var(--accent)}
+
+/* переглянуті */
+.seen{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px}
+.seen .mini{flex:0 0 155px;min-height:243px;padding:0 14px 14px}
+.seen .mini .fav{top:0;right:0;width:40px;height:40px}
+.seen .mini .fav .icon{width:19px;height:19px}
+.seen .mini .im{height:122px;margin:0 -14px 10px;padding:14px 14px 8px;grid-template-rows:minmax(0,1fr)}
+.seen .mini .im img{max-height:100%;min-height:0}
+.seen .mini h3{flex:none;font-size:var(--fs-xs);line-height:19px}
+.seen .mini .row{margin-top:auto;padding-top:10px}
+.seen .mini .pr{font-size:var(--fs-xs);color:var(--ink)}
+.seen .mini .cart-ic{margin:-8px -14px -14px 0}
+
+/* ---------- FOOTER ---------- */
+/* футер: розміри, відступи й кольори з mrgrill.ua */
+.footer{margin-top:80px;padding:40px 0;background:var(--footer);color:#fff;font-size:14px}
+.footer a{transition:color .2s}.footer a:hover{color:var(--accent)}
+.footer ul{list-style:none}
+.ft-t{color:rgba(255,255,255,.5);text-transform:uppercase}
+.ft-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}
+.ft-c{margin-top:3px}
+.ft-phone{display:block;width:max-content;margin-top:13px;color:var(--gold);font-size:24px;font-weight:700}
+.ft-mail{display:inline-block;margin-top:6px;font-weight:700;text-transform:uppercase}
+.ft-hours{margin-top:24px}.ft-hours b{display:block;margin-top:13px;text-transform:uppercase}
+.ft-medal{width:133px;height:132px;margin:17px 0 -148px -4px}
+.ft-links li+li{margin-top:12px}
+.ft-links a{font-weight:700;text-transform:uppercase}
+.ft-soc{display:flex;gap:20px}
+.ft-soc a{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.2);border-radius:50%}
+.ft-soc a:hover{border-color:var(--accent)}
+.ft-soc svg{width:18px;height:18px;fill:currentColor}
+.ft-bot{align-items:end;margin-top:64px}
+.ft-copy{color:rgba(255,255,255,.5);font-size:12px;line-height:18px;text-transform:uppercase}
+.ft-copy p+p{margin-top:12px}
+.ft-copy a{border-bottom:1px solid currentColor}
+.ft-dev{color:rgba(255,255,255,.5);font-size:12px;text-transform:uppercase}.ft-dev a{color:#fff;font-weight:700}
+.ft-app{width:260px;margin-bottom:-40px}
+.ft-dl{margin-top:10px;display:grid;gap:10px;width:202px}
+.ft-dl a{display:grid;place-items:center;height:56px;border:1px solid rgba(255,255,255,.2);border-radius:var(--r-btn)}
+.ft-dl a:hover{background:var(--accent);border-color:var(--accent)}
+.ft-dl svg{width:140px;height:36px}
+@media (max-width:1439px){.ft-medal{width:92px;height:92px;margin-bottom:-84px}}
+@media (max-width:1135px){.ft-grid{column-gap:20px}}
+@media (max-width:1023px){
+  .footer{padding:44px 0}
+  .ft-top{grid-template-columns:2fr 1fr}.ft-links,.ft-app{display:none}
+  .ft-c{display:flex;flex-wrap:wrap;column-gap:40px}.ft-hours{margin-top:0}.ft-medal{width:67px;height:67px;margin:20px 100% -20px -4px}
+  .ft-phone{font-size:18px;margin-top:5px}.ft-hours b{margin-top:5px}
+  .ft-soc{justify-content:flex-end}.ft-soc a{width:44px;height:44px}
+  .ft-bot{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-dev{text-align:center}.ft-get{justify-self:end}
+}
+@media (max-width:767px){
+  .footer{margin-top:48px;padding:44px 0 104px;text-align:center}
+  .ft-top,.ft-bot{display:flex;flex-direction:column;align-items:center}
+  .ft-c{flex-direction:column;align-items:center;margin-top:-14px}
+  .ft-medal{order:-1;margin:0 0 33px}.ft-phone{margin-left:auto;margin-right:auto}.ft-hours{margin-top:24px}
+  .ft-soc{gap:10px;margin-top:22px}
+  .ft-bot{margin-top:30px}.ft-get{order:-1;justify-self:auto}.ft-get .ft-t{display:none}
+  .ft-dl{display:flex;width:auto;margin:0}.ft-dl a{width:140px;height:44px;border-color:#fff}.ft-dl svg{width:115px;height:29px}
+  .ft-copy{max-width:326px;margin-top:33px;font-size:11px}.ft-copy p+p{margin-top:3px}
+  .ft-dev{margin-top:11px;font-size:11px}
+}
+
+/* ---------- DRAWER (бічна панель) ---------- */
+.ov{position:fixed;inset:0;background:rgba(13,8,2,.45);z-index:80;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.ov.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(780px,100vw);background:#fff;z-index:90;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.7,.2,1);visibility:hidden;box-shadow:-20px 0 60px rgba(0,0,0,.12)}
+.drawer.open{transform:none;visibility:visible}
+.d-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:28px 32px 22px;border-bottom:1px solid var(--line-2)}
+.d-head h2{font-size:var(--fs-xl);font-weight:700;line-height:var(--lh)}
+.d-head p{font-size:var(--fs-s);color:var(--ink-3);margin-top:4px}
+.d-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .2s}
+.d-x:hover{background:var(--bg)}
+.d-grab{display:none}
+.d-body{flex:1;overflow-y:auto;padding:12px 32px 40px;overscroll-behavior:contain}
+.d-body>h3{font-size:var(--fs-m);font-weight:700;text-transform:uppercase;margin:28px 0 8px}
+.d-row{display:grid;grid-template-columns:45% 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line-2);font-size:var(--fs-s)}
+.d-row span{color:var(--ink-3)}
+.d-row div{font-weight:700;line-height:var(--lh-t)}
+.d-text h3{padding-top:28px;border-top:1px solid var(--line-2)}
+.d-text h3:first-child{border:0;padding-top:0}
+.d-text p{font-size:var(--fs-m);color:var(--ink);line-height:var(--lh-t);margin-bottom:12px}
+.d-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:12px}
+.d-grid .mini{box-shadow:none;border:1px solid var(--line-2)}
+.d-foot{padding:16px 32px;border-top:1px solid var(--line-2);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff}
+.d-foot .sum{font-size:var(--fs-s);color:var(--ink-3)}
+.d-foot .sum b{display:block;font-size:var(--fs-l);color:var(--ink)}
+/* форма відгуку */
+.form{display:grid;gap:18px;padding-top:20px}
+.form label{display:grid;gap:8px;font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;color:var(--ink-3)}
+.form input,.form textarea{font:inherit;font-size:var(--fs-m);color:var(--ink);border:1px solid var(--line-2);border-radius:var(--r-btn);padding:14px 16px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--ink)}
+.rate-in{display:flex;gap:6px}
+.rate-in button{color:var(--line-2);transition:color .15s,transform .15s}
+.rate-in button svg{width:34px;height:34px}
+.rate-in button.on{color:var(--ink)}
+.rate-in button:hover{transform:scale(1.1)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,30px);background:var(--ink);color:#fff;border-radius:var(--r-l);padding:14px 18px;display:flex;align-items:center;gap:14px;font-size:var(--fs-s);z-index:120;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast i{width:24px;height:24px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-style:normal;flex:none}
+body.lock .toast{bottom:auto;top:24px}
+.toast a{color:var(--gold);font-weight:700;text-transform:uppercase;font-size:var(--fs-xs);white-space:nowrap}
+
+/* ===== покращення UX ===== */
+.hint{min-width:0;overflow:hidden;text-overflow:ellipsis;display:inline-flex;gap:5px;align-items:center;font-size:var(--fs-xs);font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-3);white-space:nowrap}
+.hint svg{width:16px;height:16px;color:var(--ink-3);flex:none}
+.hint b{color:var(--ink)}
+.btn[data-buy]{gap:14px;padding:0 22px;justify-content:center;min-width:0}
+.btn[data-buy] .b-t{display:flex;align-items:center;gap:10px;line-height:var(--lh);min-width:0}
+.btn[data-buy] .b-t>.b-s:not(:empty)::before{content:"·";margin-right:10px}
+.btn[data-buy] .b-s{font-weight:700;font-size:var(--fs-m);text-transform:none}
+.btn[data-buy] .b-s:empty{display:none}
+.btn[data-buy].in{background:#fff;color:var(--green);border-color:var(--green)}
+.btn[data-buy].in:hover{background:var(--green);color:#fff}
+.btn[data-buy].in .icon{display:none}
+.qty.in{border-color:var(--green)}
+.qty.in output{color:var(--green)}
+.incart{display:none;font-size:var(--fs-s);color:var(--green);font-weight:700;margin-top:10px}
+.incart.show{display:block}
+.d-tabs{display:flex;gap:24px}
+.d-tab{font-size:var(--fs-l);font-weight:700;color:var(--ink-2);white-space:nowrap;padding-bottom:6px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.d-tab:hover{color:var(--ink)}
+.d-tab.on{color:var(--ink);border-color:var(--accent)}
+.d-panel[hidden]{display:none}
+.pick{position:absolute;top:10px;left:10px;z-index:2;width:22px;height:22px;cursor:pointer}
+.pick input{appearance:none;width:22px;height:22px;border:1.5px solid var(--line-2);border-radius:var(--r-s);background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.pick input:checked{background:var(--accent);border-color:var(--accent)}
+.pick input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.mini.picked{border-color:var(--accent)!important}
+
+/* ===== друга хвиля UX ===== */
+.need-h .link{padding:13px 0;margin:-13px 0}
+.pack{height:clamp(48px,calc(5vh + 16px),60px)}
+.pack .nm{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.pack .nm small{margin:3px 0 0;font-size:var(--fs-xs)}
+.pack .pp{display:flex;flex-direction:column;align-items:flex-end;line-height:var(--lh)}
+.pack .pp small{font-size:var(--fs-xs);font-weight:400;color:var(--ink-3);margin:2px 0 0}
+.ship.free{color:var(--green)}.more-info{display:grid;grid-template-columns:1fr 1px 1fr;align-items:center;margin-top:var(--g,20px);background:#fff;border:1px solid var(--line);border-radius:var(--r-btn);overflow:hidden}
+.more-info::before{content:"";grid-column:2;grid-row:1;height:24px;background:var(--line-2)}
+.more-info button{grid-row:1;display:flex;align-items:center;justify-content:center;gap:4px;height:var(--h-ctl);min-width:0;padding:0 8px;font-size:var(--fs-s);font-weight:700;white-space:nowrap;transition:background .2s,color .2s}
+.more-info button:first-child{grid-column:1}.more-info button:last-child{grid-column:3}
+.more-info button:hover{background:var(--bg);color:var(--accent)}
+.more-info .icon{width:16px;height:16px;stroke-width:2.2}
+button.p-rate{font:inherit;font-size:var(--fs-s);cursor:pointer}
+.perks-card{padding:24px;box-shadow:none}
+.perks-card .perks{margin-top:0}
+.perk{min-height:44px}
+/* збільшення фото */
+.g-slide img{cursor:zoom-in}
+.g-zoom{position:absolute;left:8px;bottom:8px;z-index:2;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line-2);display:grid;place-items:center}
+.lb{position:fixed;inset:0;z-index:130;background:rgba(10,6,4,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;touch-action:pan-y}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:min(92vw,1400px);max-height:86vh;object-fit:contain;background:#fff;border-radius:var(--r-l);padding:24px;mix-blend-mode:normal}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .lb-x{top:20px;right:20px}.lb .lb-p{left:20px;top:50%;margin-top:-26px}.lb .lb-n{right:20px;top:50%;margin-top:-26px}
+.lb .lb-c{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:#fff;font-size:var(--fs-s);opacity:.8}
+.vb-f{width:min(92vw,1200px,142vh);aspect-ratio:16/9;background:#000;border-radius:var(--r-l);overflow:hidden}
+.vb-f iframe{width:100%;height:100%;border:0;display:block}
+/* відгуки в панелі */
+.rv-mini{padding:20px 0;border-bottom:1px solid var(--line-2)}
+.rv-mini b{font-size:var(--fs-m)}
+.rv-mini p{font-size:var(--fs-s);line-height:var(--lh-t);margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rv-mini .stars{display:flex;margin-top:6px}
+.d-score{display:flex;align-items:center;gap:14px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+.d-score b{background:var(--ink);color:#fff;font-size:var(--fs-xl);height:var(--h-ctl);padding:0 16px;display:grid;place-items:center;border-radius:var(--r-btn)}
+.d-score .stars svg{width:20px;height:20px}
+.d-score span{font-size:var(--fs-s);color:var(--ink-3)}
+.d-actions{display:flex;gap:10px;padding-top:24px;flex-wrap:wrap}
+.d-actions .btn{height:48px;font-size:var(--fs-s)}
+
+/* мобільна липка панель */
+.mbar{display:none}
+
+/* ---------- АДАПТИВ ---------- */
+@media (max-width:1400px){
+  .top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .top{grid-template-rows:var(--top-h) auto}
+  .top>.col-need{height:auto;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .col-need{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .col-need .need-wrap{grid-row:span 2}
+  .rail{grid-auto-columns:calc((100% - 40px)/5)}
+}
+@media (max-width:1100px){
+  :root{--gutter:24px}
+  .rail{grid-auto-columns:calc((100% - 30px)/4)}
+  .reviews{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .top{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .top>.col{height:auto!important;overflow:visible;margin:0;padding:0;-webkit-mask-image:none;mask-image:none}
+  .gallery{position:relative;top:0;height:auto}
+  .g-stage{flex:none;height:min(56vw,440px)}
+  .col-need{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:760px){
+  :root{--gutter:12px}
+  .crumbs{padding:10px 0}
+  .gallery{padding:8px 10px 12px}
+  .g-dots{margin-top:8px}
+  .buy{padding:16px 16px 18px}
+  .p-price{margin-top:10px}
+  .lbl{margin:10px 0 6px}
+  .top{gap:12px}
+  .col{gap:12px}
+  .g-stage{height:178px}
+  .g-slide{padding:4px 10px}
+  .g-arrow,.g-thumbs{display:none}
+  .g-dots{display:flex}
+  .g-slide.v{padding:4px 0}
+  .g-video{height:100%;display:block}.g-video .fr{height:100%;width:auto;max-width:100%}.g-slide>img{transform:scale(1.15)}.g-video .cap{display:none}
+  .g-video .play i{width:56px;height:56px}
+  .p-title{font-size:var(--fs-l)}
+  .price-old{font-size:var(--fs-xs)}.price-now{font-size:var(--fs-l)}
+  .size b{font-size:var(--fs-s)}
+  .pack{padding:0 16px;gap:14px}
+  .pack small{font-size:var(--fs-xs)}
+  .buy .cta,.buy .incart{display:none}
+  .buy .more-info{margin-top:16px}
+  .mbar .btn[data-buy] .b-t{flex-direction:column;align-items:flex-start;gap:3px}
+  .mbar .btn[data-buy] .b-s{font-weight:400;font-size:var(--fs-s)}
+  .mbar .btn[data-buy] .b-s::before{content:none!important}
+  .mbar .btn[data-buy]{justify-content:space-between;padding:0 18px}
+  .top{display:flex;flex-direction:column;align-items:stretch}
+  .top>.col,.top>.col:first-child,.top>.col.scrolly{display:contents}
+  .buy,.side-extra{flex:none!important}
+  .top>.col>*{min-width:0;max-width:100%}
+  .toast{left:12px;right:12px;transform:translateY(30px)}
+  .toast.show{transform:none}
+  .gallery{order:1}.buy{order:2}.need-wrap{order:3}.side-extra{order:4}
+  .desc{-webkit-line-clamp:3}
+  .d-tab{font-size:var(--fs-m)}
+  .d-tabs{gap:18px;overflow-x:auto;scrollbar-width:none}
+  .lb img{padding:10px}
+  .lb .lb-p,.lb .lb-n{display:none}
+  .mbar .btn{padding:0 14px;font-size:var(--fs-s)}
+  .mbar .btn .icon{display:none}
+  .info{padding:20px 16px}
+  .need-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 12px;gap:10px;margin:0 -12px;padding:2px 12px 12px;scrollbar-width:none}
+  .need-grid::-webkit-scrollbar{display:none}
+  .need-grid .mini{flex:0 0 calc(50% - 5px);scroll-snap-align:start}
+  .need-h{margin:8px 0 10px}
+  .sec{padding-top:44px}
+  .sec-h{margin-bottom:16px}
+  .sec-h h2{font-size:var(--fs-l)}
+  .sec-h .arrows{display:none}
+  .rail{grid-auto-columns:calc(50% - 5px);margin:0 -12px;padding:2px 12px 14px;scroll-padding:0 12px}
+  .score .stars svg{width:22px;height:22px}
+  .rv-top{flex-direction:column;gap:2px}
+  /* drawer → нижній лист */
+  .drawer{top:auto;left:0;width:100%;height:92dvh;border-radius:var(--r-l) var(--r-l) 0 0;transform:translateY(100%)}
+  .d-grab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:10px auto 0}
+  .d-head{padding:14px 16px 16px}
+  .d-head h2{font-size:var(--fs-l)}
+  .d-body{padding:4px 16px 32px}
+  .d-body>h3{font-size:var(--fs-m)}
+  .d-row{grid-template-columns:1fr 1fr;gap:12px;padding:14px 0;font-size:var(--fs-s)}
+  .d-grid{grid-template-columns:1fr 1fr}
+  .d-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .d-foot .btn{padding:0 18px;font-size:var(--fs-s)}
+  /* липка панель купівлі */
+  .mbar{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(13,8,2,.08)}
+  .mbar .qty{width:132px;height:52px}
+  .mbar .qty button{width:44px}
+  .mbar .btn{height:52px}
+  .toast{bottom:92px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* v-icons: site sprite + head row */
+.p-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.p-title{font-size:var(--fs-l);line-height:var(--lh);font-weight:700}
+.p-head .p-rate{margin:2px 0 0;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding:0;border:0;background:none;color:var(--ink-2)}
+.p-head .p-rate:hover{color:var(--ink)}
+.r-n{font-size:var(--fs-s);white-space:nowrap}
+.stock .ok{width:16px;height:16px;flex:none}
+.qty button .icon{width:12px;height:12px}
+.more-info .icon{width:8px!important;height:12px!important}
+.perk{align-items:flex-start;gap:16px;min-height:0;font-weight:400;color:var(--ink-2);text-decoration:none;line-height:var(--lh-t)}
+.perk:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line-2)}
+.perk .icon{width:24px;height:20px;margin-top:1px;color:var(--ink-2);stroke-width:1.5}
+.perks-card{padding:24px}
+.perks-card .perks{display:flex;flex-direction:column;justify-content:flex-start;gap:28px}
+.perk .icon{width:22px;height:18px;margin-top:0}
+.perks-card .perk{align-items:center}
+@media (min-width:1401px){
+  .col-need .side-extra{flex:none!important}
+  .col-need .perks-card{flex:none}
+  .top>.col-need>.need-wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .col-need .need-grid{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .col-need .need-grid .mini{min-height:0}
+  .col-need .need-grid .mini .im{flex:1;height:auto;min-height:90px}
+  .col-need .need-grid .mini .im img{max-height:100%}
+  .col-need .need-grid .mini h3{flex:none}
+}
+.perk{flex:none}
+.perk:hover .icon{color:var(--ink)}
+.perks-card .perks{gap:24px}
+@media (min-width:1025px) and (max-height:680px){.p-title{font-size:var(--fs-l)}.p-head .p-rate{margin-top:2px}.buy .p-price{margin-top:12px}}
+@media (max-width:760px){.p-title{font-size:var(--fs-l)}}
+
+/* ---------- МІНІ-КАРТКА, ЩО СУПРОВОДЖУЄ СКРОЛ ---------- */
+.below-side{display:none}
+@media (min-width:901px){
+  .below{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:29px}
+  .below-side{display:block;padding-top:60px}
+  .mc{position:sticky;top:calc(var(--header-h) + 16px);padding:20px;display:flex;flex-direction:column}
+  .mc .fav{position:absolute;top:6px;right:6px;z-index:2}
+  .mc-im{height:clamp(110px,calc(100vh - 500px),190px);display:grid;place-items:center}
+  .mc-im img{max-height:100%;max-width:100%;object-fit:contain;min-height:0}
+  .mc-im{grid-template-rows:minmax(0,1fr)}
+  .mc-t{margin-top:12px;text-align:left;font-size:var(--fs-m);font-weight:700;line-height:var(--lh-t)}
+  .mc-t:hover{color:var(--accent)}
+  .mc-v{margin-top:6px;display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-s);color:var(--ink-2)}
+  .mc-v button{flex:none;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+  .mc-v button:hover{color:var(--ink)}
+  .mc .price-main{margin-top:14px}
+  .mc .qty{height:var(--h-ctl);margin-top:14px}
+  .mc .btn{margin-top:10px;padding:0 14px}
+  .below .rail{grid-auto-columns:calc((100% - 40px)/5)}
+}
+@media (min-width:1401px){.below{grid-template-columns:minmax(0,1fr) calc((100% - 58px)*292/1302)}}
+@media (min-width:901px) and (max-width:1400px){
+  .below .rail{grid-auto-columns:calc((100% - 30px)/4)}
+  .below .reviews{grid-template-columns:1fr}
+}
+@media (min-width:901px) and (max-width:1100px){.below .rail{grid-auto-columns:calc((100% - 20px)/3)}}
+/* 901–1400px: «Знадобиться» й переваги в один ряд на всю ширину */
+/* п’ять товарів — на всю ширину без порожнього місця */
+@media (min-width:1401px){#railWith{grid-auto-columns:calc((100% - 40px)/5)}}
+.arrows.off{display:none}
+@media (max-width:639px){.crumbs{font-size:var(--fs-2xs)}}
+/* товар на фото більший: масштаб прибирає білі поля знімка */
+.mini .im img.zm{clip-path:inset(var(--cut) 0 0 0);transform:scale(var(--z)) translate(var(--dx),var(--dy))}
+.mini .fav,.mini .pick{z-index:2}
+@media (min-width:1401px) and (min-height:700px){.col-need .mini .im img.zm{transform:scale(var(--zc)) translate(var(--dx),var(--dy))}}
+/* банер на телефоні: з тієї ж картинки видно лише пляшки, логотип і напис — текстом */
+@media (max-width:760px){
+  .promo{aspect-ratio:auto;height:180px}
+  .promo .pic{position:absolute;right:0;top:0;width:180px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+  .promo img{object-position:82% 50%}
+  .promo .tx{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding-left:20px;font-size:var(--fs-m);line-height:var(--lh);text-transform:uppercase}
+  .promo .tx svg{width:84px;height:44px;fill:var(--accent);margin-bottom:16px}
+  .promo .tx b{font-size:var(--fs-xl);margin-bottom:2px}
+  .promo .tx i{position:absolute;left:116px;top:16px;width:57px;height:50px;background:url(assets/banner-sauces.webp?v=2) -755px -12px/840px auto no-repeat} /* позначка «Новинка!» з тієї ж картинки */
+}
+/* планшет: товари й переваги на всю ширину */
+@media (min-width:761px) and (max-width:900px){.top>.col.col-need{align-items:stretch}}
+@media (min-width:901px) and (max-width:1400px){
+  .top>.col.col-need{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:29px;align-items:stretch}
+  .top>.col-need .need-wrap{grid-row:auto;display:flex;flex-direction:column}
+  .top>.col-need .need-grid{flex:1}
+  .top>.col-need .side-extra{padding-top:27px}
+  .top>.col-need .perks{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 130 68"><path d="m7.468 68-.546-.219-1.13-1.022-1.530-1.496-1.056-1.424-.947-1.825-.62-1.314-.692-1.46-.656-2.373L0 55.261v-7.555l.51-2.701.62-3.03.837-2.774L3.06 36.1l1.494-3.285 2.44-4.709 2.186-3.394 2.077-2.993 2.258-2.81 2.15-2.446 2.186-2.044 2.732-2.446.838-.62.838-.402 1.129-.328 2.331-.511 7.978-1.935.62-.036.364.11.364.547.62.949.874 1.788.583 1.387.364 1.643.328 2.007.036 2.482-.036 2.044-.182 2.008-.437 2.7-.11.658-.182.73-.328.328-.582.256-1.02.182-8.197 2.19-.51.11-.364-.073-.146-.256.073-.547.655-2.665.292-1.898.801-6.643-.036-2.336-.219-2.08-.145-.84-.146-.292-.219-.073-.4.183-.948 1.058-2.076 2.446-1.64 2.3-1.857 2.846-1.093 1.898-1.166 2.154-1.056 2.117-1.822 4.234-.692 2.117-.692 2.409-.583 3.248-.4 2.41-.256 2.518-.146 2.628.219 3.139.218 1.934.583 3.176.62 2.044.765 1.788.583 1.241.437.694.291.219h.292l.218-.328 1.02-1.57.802-1.643 1.13-2.482 1.128-3.03.984-2.7.801-2.81.62-1.79.291-1.532.292-1.716-.037-.584-.182-.255-.4-.037-.839.146-2.586.767-1.312.365-.655.146-.401-.037-.219-.219-.072-.182.182-1.132.51-2.591.073-.22.182-.328.218-.146.765-.255 17.122-4.453h.365l.291.11.073.364-.255 1.059-.62 2.263-.947 3.212-.728 2.19-1.312 3.723-1.748 3.394-.802 1.752-1.785 2.92-2.076 2.957-1.822 2.044-2.076 2.446L20 62.962l-1.967 1.679-1.057.694-.947.438-7.942 2.19-.619.036Zm45.027-42.596-2.258.511-.583.292-.328.256-.11.438-.364 2.007-1.348 6.46-1.238 5.877.036.329.255.073.365-.11.4-.474 1.421-1.606 1.749-2.336 1.348-2.701.837-2.044.766-3.285.29-2.336-.108-.986-.146-.401-.219-.146h-.218l-.547.182Zm3.753 36.464-1.276-1.752-9.143-12.483-.219-.292-.255-.146-.328.146-.182.365-.11.51-1.711 8.980-.146.584-.292.474-.619.183-3.934 1.022-3.315.876-.765.219-.401-.037-.255-.401.182-.84 2.077-9.782 1.457-7.117 1.275-7.118 2.186-10.293.145-.328.364-.256.984-.328 20.4-4.782.438-.036.364.182.255.511.146.73.073 1.57-.073 1.97-.437 2.738-.765 2.482-.875 2.3-1.02 2.007-1.238 1.825-.984 1.205-1.384 1.35-.802.803-1.056.876-1.166.913-.874.62-.146.22.037.328.291.438 1.785 2.117 1.895 2.044 7.213 8.249.072.255v.329l-.182.292-6.666 6.46-.292.256-.473.037-.255-.475Z"/><path d="m62.841 52.45-.145-.072-.073-.183v-.255l2.55-12.666 4.043-20.841.22-.548.327-.255.874-.183 7.286-1.679.547-.036.291.146.037.401-6.667 33.69-.219.657-.291.255-.547.146-7.978 1.46-.255-.036Zm13.37-2.773-.218-.183v-.547l2.149-10.33 3.133-16.57 1.056-6.133.073-.51.292-.33.51-.218 7.65-1.57h.546l.328.256v.657l-.729 3.65-4.845 25.221.11.438.364.11.474-.11.874-.51 2.04-1.132 1.712-1.168 1.822-1.935 1.857-1.861 1.713-2.19 1.056-1.57.802-1.46.255-.365.255-.146 1.675-.182h.583l.255.146.037.401-.51 2.628-2.04 10.257-.182.328-.438.183-7.213 1.57-13.734 2.92-1.275.255h-.437Zm27.541-5.95-.109-.292.109-.766 4.226-22.85 1.639-8.723.146-.547.255-.402.51-.255 7.687-1.314h.619l.291.182.073.475-.182.62-3.206 17.557-1.931 9.855v.438l.183.401h.364l.619-.182 1.712-.73 1.713-1.059-.037.037.037-.037 1.347-1.168 1.676-1.533 1.785-1.825 1.494-1.861 1.093-1.57.473-.876.219-.438.291-.219.51-.146 1.64-.11h.036v2.994l-1.785 9.855-.182.474-.364.402-.656.182-21.275 3.504-.692.037-.328-.11Zm-61.894-23.98-.219-.292v-.548l2.587-12.629.145-.438.255-.292.365-.182 2.950-.548h.51l.256.329.874 5 .146.62.145.147h.328l.292-.256.619-1.058 3.097-5.913.327-.365.365-.183 2.950-.51.401.109.073.292-2.150 10.840-.546 2.482-.182.365-.474.11-2.841.51-.328-.072-.146-.146.073-1.022.875-3.870.072-.437-.218-.22-.219.037-2.368 4.891-.728 1.387-.328.329-.364.073-.328-.256-.11-.328-.473-3.870-.146-.291-.219-.073-.218.11-.146.328-1.056 4.490-.146.474-.182.219-.437.146-2.623.547-.51-.036Zm22.768-16.79-.255.146-.182.255-.145.402-.328 1.460-.51 2.226-.073.62.073.256.109.073.255-.036.255-.073.474-.438.473-.694.474-.657.328-.876.255-.803.218-.876v-.62l-.182-.292-.291-.22H65.1l-.474.147Zm1.968 13.14-.365-.365-3.060-4.125-.255-.182-.255.036-.182.11-.182.365-.182.438-.255 1.934-.146.548-.255.401-.364.22-3.206.291-.255-.11v-.51l2.477-12.155.11-.693.218-.256.583-.182L69.217.036 69.799 0l.474.219.182.402.037 1.277-.11 1.132-.328.949-.327.803-.51.876-.693.949-.692.73-.583.438-.473.328-.328.22-.146.109-.073.182-.036.256.146.365.655.912 2.842 2.884.11.292-.037.401-2.441 2.190-.328.146-.546.037Z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 25 23"><path fill="currentColor" stroke="none" d="m12.5 22.6-2.3-2C4.3 15.4.4 12 .4 7.4c0-3.9 3.1-7 7.1-7 1.8 0 3.6.7 5 1.9 1.4-1.2 3.2-1.9 5-1.9 4 0 7.1 3.1 7.1 7 0 4.6-3.9 8-9.8 13.3l-2.3 1.9zm-5-20.2c-2.9 0-5.1 2.2-5.1 5 0 3.7 3.6 6.9 9.2 11.8l1 .9.9-.8c5.5-4.9 9.2-8.2 9.2-11.8 0-2.8-2.2-5-5.1-5-1.6 0-3.2.7-4.2 1.9l-.8.9-.8-.9c-1.1-1.3-2.7-2-4.3-2z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 25 22"><path fill="currentColor" stroke="none" d="M9 21.5c.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6zm10.4 0c.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6zm-.4-4.6H9.4c-.6 0-1.1-.2-1.6-.5-.4-.4-.7-.8-.9-1.4L4.3 5.8v-.1l-1-3.2H1.8c-.6 0-1-.4-1-1s.4-1 1-1h1.7c.4 0 .8.1 1.1.4.3.2.5.6.6.9L6 4.5h17.2c.3 0 .6.1.8.4.2.3.2.6.2.9L21.5 15c-.2.5-.5 1-.9 1.4-.5.3-1 .5-1.6.5zM6.6 6.5l2.3 8c0 .1.1.2.2.3.1.1.2.1.4.1H19c.1 0 .3 0 .4-.1.1-.1.2-.2.2-.3l2.3-8H6.6z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-left" viewBox="0 0 11 18"><path fill="currentColor" stroke="none" d="M9.7 18c-.3 0-.5-.1-.7-.3L.3 9.1 9 .3c.4-.4 1-.4 1.4 0 .4.4.4 1 0 1.4L3.1 9.1l7.3 7.2c.4.4.4 1 0 1.4-.2.2-.4.3-.7.3z"/></symbol>
+  <symbol id="i-right" viewBox="0 0 11 18"><path fill="currentColor" stroke="none" d="M1.3 18c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l7.3-7.4L.6 1.7C.2 1.3.2.7.6.3c.4-.4 1-.4 1.4 0l8.7 8.6L2 17.7c-.2.2-.4.3-.7.3z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 18 20"><path fill="currentColor" stroke="none" d="M1 19c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l16-16c.4-.4 1-.4 1.4 0 .4.4.4 1 0 1.4l-16 16c-.2.2-.4.3-.7.3z"/><path fill="currentColor" stroke="none" d="M17 19c-.3 0-.5-.1-.7-.3l-16-16c-.4-.4-.4-1 0-1.4.4-.4 1-.4 1.4 0l16 16c.4.4.4 1 0 1.4-.2.2-.5.3-.7.3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 36 35"><path fill="currentColor" stroke="none" d="M17.524.464a.5.5 0 0 1 .951 0l3.903 12.01a.5.5 0 0 0 .476.346h12.628a.5.5 0 0 1 .294.904L25.56 21.147a.5.5 0 0 0-.181.56l3.902 12.01a.5.5 0 0 1-.77.559l-10.216-7.423a.5.5 0 0 0-.588 0L7.49 34.276a.5.5 0 0 1-.77-.56l3.903-12.01a.5.5 0 0 0-.181-.559L.224 13.724a.5.5 0 0 1 .294-.904h12.628a.5.5 0 0 0 .476-.346L17.524.464Z"/></symbol>
+  <symbol id="s-burger" viewBox="0 0 26 18"><path d="M25 10H1c-.6 0-1-.4-1-1s.4-1 1-1h24c.6 0 1 .4 1 1s-.4 1-1 1zm0-7.5H1c-.6 0-1-.4-1-1s.4-1 1-1h24c.6 0 1 .4 1 1s-.4 1-1 1zm0 15H1c-.6 0-1-.4-1-1s.4-1 1-1h24c.6 0 1 .4 1 1s-.4 1-1 1z"/></symbol>
+  <symbol id="s-circles" viewBox="0 0 18 18"><circle cx="2.6" cy="15.4" r="2.6"/><circle cx="15.4" cy="15.4" r="2.6"/><circle cx="2.6" cy="2.6" r="2.6"/><circle cx="15.4" cy="2.6" r="2.6"/></symbol>
+  <symbol id="s-start-business" viewBox="0 0 24 25"><path d="M7.5 11.4c-.1 0 .1 0 0 0-3.6 0-5.9-1.1-5.9-1.9s2.3-1.9 5.9-1.9c.2 0 .1-.2.3-.2.1-.4.2-.6.4-1h-.7C4 6.4.4 7.5.4 9.5s3.6 3.1 7.1 3.1c.2 0 .2.3.4.3-.2-.4-.3-1.1-.4-1.5zm0 10.2c-4 0-7.1-1.5-7.1-3.6 0-.3.3-.6.6-.6s.6.3.6.6c0 1.1 2.4 2.4 5.9 2.4s5.9-1.3 5.9-2.4c0-.3.3-.6.6-.6s.6.3.6.6c0 2.1-3.1 3.6-7.1 3.6zm2.6-5.6s-.6.2-.2-.2c-.8.2-1.4.2-2.4.2-3.5 0-5.9-1.3-5.9-2.4 0-.3-.3-.6-.6-.6s-.6.3-.6.6c0 2.1 3.1 3.6 7.1 3.6 1.5 0 2.8.1 3.9-.3-.1 0-.3 0-.3-.1-.4-.3-.7-.6-1-.8z"/><path d="M1 19c-.3 0-.6-.3-.6-.6V9.6c0-.3.3-.6.6-.6s.6.3.6.6v8.8c0 .3-.3.6-.6.6zM15 1.4c-4.7 0-8.6 3.9-8.6 8.6s3.9 8.6 8.6 8.6 8.6-3.9 8.6-8.6-3.9-8.6-8.6-8.6zm0 16c-2.8 0-5.3-1.6-6.5-3.9-.5-.8-.8-1.7-.8-2.6 0-.3-.1-.6-.1-.9 0-1.3.3-2.5.9-3.6 0-.1.1-.1.1-.2C9.9 4 12.3 2.6 15 2.6c4.1 0 7.4 3.3 7.4 7.4s-3.3 7.4-7.4 7.4z"/><path d="M12.5 11.5c0-.2 0-.5.1-.7H12v-.9h1.1c.3-.3.7-.6 1.2-.9H12v-.8h4.1c.2-.2.3-.5.3-.8s-.1-.5-.3-.6c-.2-.1-.5-.2-.8-.2s-.6 0-.9.1c-.3.1-.7.2-1.2.4l-.6-1.4c1-.5 1.9-.7 2.8-.7s1.6.2 2 .6c.5.4.7 1 .7 1.8 0 .3 0 .5-.1.7h.6V9h-1.1c-.2.2-.4.4-.6.5s-.5.3-.8.4h2.5v.9h-4.2c-.2.2-.2.4-.2.7s.1.5.3.7.5.3 1 .3c.8 0 1.7-.2 2.6-.6v1.5c-.8.4-1.6.6-2.7.6-1 0-1.7-.2-2.2-.6-.4-.5-.7-1.1-.7-1.9z"/></symbol>
+  <symbol id="s-phone" viewBox="0 0 24 24"><path d="M17.3 24c-4.6 0-9-1.8-12.2-5.1C1.8 15.7 0 11.3 0 6.7c0-1.6.6-3.2 1.7-4.5C2.8 1 4.3.2 5.9 0c.4 0 .9 0 1.2.2.4.2.7.5.8.9l2.4 5.6c.1.3.2.6.2.9 0 .3-.1.6-.3.9l-2 3c.9 1.8 2.4 3.3 4.2 4.2l2.9-2c.3-.2.6-.3.9-.3.3 0 .7 0 1 .2l5.6 2.4c.4.2.7.4.9.8.2.4.3.8.2 1.2-.2 1.6-1 3.1-2.2 4.2-1.2 1.2-2.8 1.8-4.4 1.8zM6.1 2c-1.1.1-2.2.7-2.9 1.6-.8.8-1.2 2-1.2 3.1 0 4.1 1.6 7.9 4.5 10.8S13.2 22 17.3 22c1.2 0 2.3-.4 3.1-1.2.9-.8 1.4-1.8 1.6-3l-5.6-2.4-3 2c-.3.2-.6.3-.9.3-.3 0-.7 0-1-.2-2.2-1.1-4.1-2.9-5.1-5.1-.1-.3-.2-.6-.2-1 0-.3.1-.7.3-.9l2-3L6.1 2z"/></symbol>
+  <symbol id="s-search" viewBox="0 0 23 23"><path d="m12.618 14.043 1.414-1.415 8.414 8.415-1.414 1.414z"/><path d="M8.5 17C3.8 17 0 13.2 0 8.5S3.8 0 8.5 0 17 3.8 17 8.5 13.2 17 8.5 17zm0-15C4.9 2 2 4.9 2 8.5S4.9 15 8.5 15 15 12.1 15 8.5 12.1 2 8.5 2z"/></symbol>
+  <symbol id="s-user-login" viewBox="0 0 48 48"><path fill="#0D0802" d="M19.7 43.3H1.3v-1.9c0-5.8 4.7-7.9 8.9-9.8 2.1-.9 4.2-1.9 5.8-3.3l-.3-.3C14 26.2 11 22.9 11 14.8 11 3.2 17.3.8 22.6.8s11.6 2.4 11.6 14c0 8.1-3.1 11.4-4.7 13.2l-.3.3c1.2 1.1 2.6 1.8 3.9 2.4l1.7.8-1.7 3.5-1.7-.8c-1.7-.8-3.7-1.9-5.3-3.5-2.3-2.3-.4-4.3.5-5.3 1.5-1.6 3.7-4 3.7-10.6 0-9-4.1-10.1-7.7-10.1s-7.7 1.2-7.7 10.1c0 6.6 2.2 9 3.7 10.6.9 1 2.8 3 .5 5.3-2.1 2.1-4.7 3.3-7.3 4.4-3.2 1.5-5.4 2.5-6.2 4.3h14.1v3.9z"/><path fill="#ED1C24" d="M31.2 47.1c-.5 0-1-.2-1.4-.6l-6.7-6.7c-.8-.8-.8-2 0-2.7s2-.8 2.7 0l5.4 5.4 12.1-12.1c.8-.8 2-.8 2.7 0s.8 2 0 2.7L32.6 46.6c-.4.3-.9.5-1.4.5z"/></symbol>
+  <symbol id="s-favorite" viewBox="0 0 25 23"><path d="m12.5 22.6-2.3-2C4.3 15.4.4 12 .4 7.4c0-3.9 3.1-7 7.1-7 1.8 0 3.6.7 5 1.9 1.4-1.2 3.2-1.9 5-1.9 4 0 7.1 3.1 7.1 7 0 4.6-3.9 8-9.8 13.3l-2.3 1.9zm-5-20.2c-2.9 0-5.1 2.2-5.1 5 0 3.7 3.6 6.9 9.2 11.8l1 .9.9-.8c5.5-4.9 9.2-8.2 9.2-11.8 0-2.8-2.2-5-5.1-5-1.6 0-3.2.7-4.2 1.9l-.8.9-.8-.9c-1.1-1.3-2.7-2-4.3-2z"/></symbol>
+  <symbol id="s-arrow-down" viewBox="0 0 14 10"><path d="M7.1 9.9.3 2.2C-.1 1.8 0 1.2.4.8c.4-.4 1-.3 1.4.1l5.3 6 5.2-6c.4-.4 1-.5 1.4-.1.4.4.5 1 .1 1.4L7.1 9.9z"/></symbol>
+  <symbol id="s-cart" viewBox="0 0 25 22"><path d="M9 21.5c.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6zm10.4 0c.9 0 1.6-.7 1.6-1.6 0-.9-.7-1.6-1.6-1.6-.9 0-1.6.7-1.6 1.6 0 .9.7 1.6 1.6 1.6zm-.4-4.6H9.4c-.6 0-1.1-.2-1.6-.5-.4-.4-.7-.8-.9-1.4L4.3 5.8v-.1l-1-3.2H1.8c-.6 0-1-.4-1-1s.4-1 1-1h1.7c.4 0 .8.1 1.1.4.3.2.5.6.6.9L6 4.5h17.2c.3 0 .6.1.8.4.2.3.2.6.2.9L21.5 15c-.2.5-.5 1-.9 1.4-.5.3-1 .5-1.6.5zM6.6 6.5l2.3 8c0 .1.1.2.2.3.1.1.2.1.4.1H19c.1 0 .3 0 .4-.1.1-.1.2-.2.2-.3l2.3-8H6.6z"/></symbol>
+  <symbol id="s-facebook" viewBox="0 0 18 18"><path d="M17 0H1C.4 0 0 .4 0 1v16c0 .5.4 1 1 1h8.6v-7H7.3V8.3h2.3v-2c0-2.3 1.4-3.6 3.5-3.6 1 0 1.8.1 2.1.1v2.4h-1.4c-1.1 0-1.3.5-1.3 1.3v1.7h2.7l-.4 2.8h-2.3v7H17c.5 0 1-.4 1-1V1c0-.6-.4-1-1-1z"/></symbol>
+  <symbol id="s-instagram" viewBox="0 0 18 18"><path d="M9 0c2.4 0 2.8 0 3.7.1 1 0 1.6.2 2.2.4.6.2 1.1.5 1.6 1 .5.4.8 1 1 1.6.2.6.4 1.2.4 2.2.1.9.1 1.3.1 3.7s0 2.8-.1 3.7c0 1-.2 1.6-.4 2.2-.2.6-.6 1.1-1 1.6s-1 .8-1.6 1c-.6.2-1.2.4-2.2.4-1 0-1.3.1-3.7.1s-2.8 0-3.7-.1c-1 0-1.6-.2-2.2-.4-.6-.2-1.1-.6-1.6-1s-.8-1-1-1.6c-.2-.6-.4-1.2-.4-2.2C0 11.8 0 11.4 0 9s0-2.8.1-3.7c0-1 .2-1.6.4-2.2.2-.6.6-1.1 1-1.6s1-.8 1.6-1C3.7.3 4.3.1 5.3.1 6.2 0 6.6 0 9 0zm0 4.5c-1.2 0-2.3.5-3.2 1.3S4.5 7.8 4.5 9c0 1.2.5 2.3 1.3 3.2s2 1.3 3.2 1.3c1.2 0 2.3-.5 3.2-1.3s1.3-2 1.3-3.2c0-1.2-.5-2.3-1.3-3.2s-2-1.3-3.2-1.3zm5.9-.2c0-.3-.1-.6-.3-.8-.2-.2-.5-.3-.8-.3s-.6.1-.8.3c-.2.2-.3.5-.3.8s.1.6.3.8c.2.2.5.3.8.3s.6-.1.8-.3c.1-.2.3-.5.3-.8zM9 6.3A2.732 2.732 0 0 1 11.7 9 2.732 2.732 0 0 1 9 11.7 2.732 2.732 0 0 1 6.3 9 2.732 2.732 0 0 1 9 6.3z"/></symbol>
+  <symbol id="s-youtube" viewBox="0 0 20 15"><path d="M19.6 2.1v.2c-.2-.9-.9-1.6-1.7-1.9C16.3 0 10 0 10 0S3.8 0 2.2.4C1.4.7.7 1.4.5 2.2c-.6 3.2-.6 7.1 0 10.5v-.2c.2.9.9 1.6 1.7 1.9 1.5.6 7.8.6 7.8.6s6.3 0 7.8-.4c.8-.3 1.5-1 1.7-1.8.3-1.5.4-3.2.4-5v-.4c.1-1.9-.1-3.6-.3-5.3zM8 10.7V4.3l5.2 3.2L8 10.7z"/></symbol>
+  <symbol id="s-app-store" viewBox="0 0 202 56"><path fill="#FFF" d="M56.1 6.5c.9-.5 1.3-1.2 1.3-2.2 0-.8-.3-1.5-.9-2-.6-.5-1.4-.8-2.3-.8-1.6 0-2.8.7-3.4 2.1l1.1.6c.4-1 1.1-1.5 2.2-1.5 1.2 0 1.9.7 1.9 1.6 0 1-.8 1.6-2 1.6h-.9v1.2h1.2c1.3 0 2 .7 2 1.7s-.8 1.7-2.2 1.7c-1.3 0-2.1-.6-2.5-1.7l-1.1.6c.5 1.4 1.6 2.3 3.6 2.3 1.1 0 1.9-.3 2.6-.8.6-.5 1-1.3 1-2.1.1-.9-.6-1.8-1.6-2.3zm9.7-.7c-.6-1-1.5-1.4-2.7-1.4-1 0-1.9.4-2.6 1.1-.7.7-1.1 1.6-1.1 2.7s.4 2 1.1 2.7c.7.7 1.6 1.1 2.6 1.1 1.2 0 2.1-.5 2.7-1.4v1.2h1.3V4.6h-1.3v1.2zm-2.5 4.9c-.7 0-1.3-.2-1.8-.7-.5-.5-.7-1.1-.7-1.8s.2-1.3.7-1.8c.5-.5 1.1-.7 1.8-.7s1.3.2 1.8.7c.5.5.7 1.1.7 1.8s-.2 1.3-.7 1.8c-.5.5-1.1.7-1.8.7zm11.1-2.6c.5-.3.8-.9.8-1.5 0-1.2-.8-2-2.3-2h-3.3v7.2h3.6c1.5 0 2.3-.8 2.3-2 0-.9-.3-1.4-1.1-1.7zm-1.5-2.4c.7 0 1.1.3 1.1.9 0 .6-.4 1-1.1 1h-2V5.7h2zm-2.1 4.9V8.7h2.3c.7 0 1.1.4 1.1 1s-.4 1-1.1 1h-2.3zm12.7-4.8c-.6-1-1.5-1.4-2.7-1.4-1 0-1.9.4-2.6 1.1-.7.7-1.1 1.6-1.1 2.7s.4 2 1.1 2.7c.7.7 1.6 1.1 2.6 1.1 1.2 0 2.1-.5 2.7-1.4v1.2h1.3V4.6h-1.3v1.2zm-2.6 4.9c-.7 0-1.3-.2-1.8-.7-.5-.5-.7-1.1-.7-1.8s.2-1.3.7-1.8c.5-.5 1.1-.7 1.8-.7s1.3.2 1.8.7c.5.5.7 1.1.7 1.8s-.2 1.3-.7 1.8c-.4.5-1 .7-1.8.7zm11.4-3.1h-3.7v-3h-1.3v7.2h1.3v-3h3.7v3h1.3V4.6h-1.3v3zm3-3v1.2h2.5v6H99v-6h2.5V4.6h-6.2zm13.6 1.2c-.6-1-1.5-1.4-2.7-1.4-1 0-1.9.4-2.6 1.1-.7.7-1.1 1.6-1.1 2.7s.4 2 1.1 2.7c.7.7 1.6 1.1 2.6 1.1 1.2 0 2.1-.5 2.7-1.4v1.2h1.3V4.6h-1.3v1.2zm-2.6 4.9c-.7 0-1.3-.2-1.8-.7-.5-.5-.7-1.1-.7-1.8s.2-1.3.7-1.8c.5-.5 1.1-.7 1.8-.7s1.3.2 1.8.7c.5.5.7 1.1.7 1.8s-.2 1.3-.7 1.8c-.5.5-1.1.7-1.8.7zM118.5 8l2.9-3.5h-1.5l-2.6 3.2V4.6h-1.2v3.2l-2.6-3.2H112l3 3.4-3 3.7h1.5l2.7-3.4v3.4h1.2V8.4l2.7 3.4h1.5L118.5 8zm6.1 1.6v-5h-1.2v7.2h1l4-5.1v5.1h1.2V4.6h-1l-4 5zm6.8-5v1.2h2.5v6h1.3v-6h2.5V4.6h-6.3zm9.1 5v-5h-1.2v7.2h1l4-5.1v5.1h1.2V4.6h-1l-4 5zm15.7-1.5c.6-.3.9-.9.9-1.6 0-1.2-1-2.1-2.6-2.1-1.3 0-2.2.5-2.7 1.6l1 .6c.3-.7.8-1 1.6-1s1.3.4 1.3 1-.4 1-1.2 1h-.8v1.1h1.1c.7 0 1.2.4 1.2 1s-.5 1.1-1.5 1.1-1.6-.4-1.9-1.2l-1.1.6c.5 1.2 1.5 1.7 2.9 1.7 1.8 0 2.8-1 2.8-2.2.2-.7-.2-1.3-1-1.6z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#FFF" d="M131 45.7c-3.3 0-5.7-1.6-6-4.1h-3.8c.2 4.5 4 7.4 9.5 7.4 5.9 0 9.6-2.9 9.6-7.6 0-3.6-2.1-5.7-7.2-6.9l-2.7-.7c-3.2-.8-4.5-1.8-4.5-3.6 0-2.2 2.1-3.7 5.1-3.7 3 0 5.1 1.5 5.3 4h3.8c-.1-4.3-3.7-7.2-9-7.2s-9.1 3-9.1 7.2c0 3.5 2.1 5.6 6.7 6.7l3.2.8c3.2.8 4.6 2 4.6 3.9-.1 2.1-2.4 3.8-5.5 3.8zm-65-3.9h-9.5l-2.3 6.7h-4l9-24.9h4.2l9 24.9h-4.1L66 41.8zm-8.5-3.1H65l-3.7-10.9h-.1l-3.7 10.9zm26.8 10c4.6 0 7.6-3.6 7.6-9.3 0-5.6-3-9.3-7.6-9.3-2.4-.1-4.6 1.2-5.8 3.2h-.1v-3h-3.6v24.2h3.7v-9h.1c1.1 2.1 3.3 3.3 5.7 3.2zm3.7-9.3c0-3.7-1.9-6.1-4.8-6.1-2.8 0-4.8 2.5-4.8 6.1 0 3.7 1.9 6.1 4.8 6.1s4.8-2.4 4.8-6.1zm16.2 9.3c4.6 0 7.6-3.6 7.6-9.3 0-5.6-3-9.3-7.6-9.3-2.4-.1-4.6 1.2-5.8 3.2h-.1v-3h-3.6v24.2h3.7v-9h.1c1.2 2.1 3.4 3.3 5.7 3.2zm3.8-9.3c0-3.7-1.9-6.1-4.8-6.1-2.8 0-4.8 2.5-4.8 6.1 0 3.7 1.9 6.1 4.8 6.1s4.8-2.4 4.8-6.1zm40.4-13.3v4.3h3.5v3h-3.5v10c0 1.6.7 2.3 2.2 2.3.4 0 .8 0 1.2-.1v2.9c-.7.1-1.4.2-2.1.2-3.7 0-5.1-1.4-5.1-4.9V33.3H142v-3h2.6V26h3.8zm14 4c-5.2 0-8.6 3.6-8.6 9.3 0 5.7 3.3 9.3 8.6 9.3s8.6-3.6 8.6-9.3c0-5.7-3.3-9.3-8.6-9.3zm4.8 9.3c0-3.9-1.8-6.2-4.8-6.2s-4.8 2.3-4.8 6.2c0 3.9 1.8 6.2 4.8 6.2 3 .1 4.8-2.2 4.8-6.2zm10.5-9.1h-3.6v18.2h3.7V37.7c-.1-1.1.2-2.2 1-3 .7-.8 1.8-1.2 2.9-1.2.6 0 1.1.1 1.7.2v-3.5c-.4-.1-.8-.1-1.3-.1-2-.1-3.9 1.3-4.4 3.3h-.1v-3.1zm22.9 12.9c-.5 3.3-3.7 5.6-7.8 5.6-5.3 0-8.6-3.5-8.6-9.2 0-5.7 3.3-9.4 8.4-9.4 5 0 8.2 3.5 8.2 9v1.3H188v.2c-.1 1.4.3 2.7 1.3 3.7.9 1 2.2 1.5 3.6 1.5 1.8.2 3.5-.9 4.2-2.6h3.5zm-3.5-5.4H188c0-1.2.5-2.4 1.4-3.3.9-.9 2-1.3 3.3-1.3 1.2 0 2.4.5 3.2 1.3.8.9 1.2 2 1.2 3.3zM27.7 4.8c.2 2.5-.6 5-2.2 7s-4 3.1-6.5 3.1c-.2-2.5.7-4.9 2.3-6.7 1.6-1.9 3.9-3.1 6.4-3.4zm7.9 14.9c-2.9 1.8-4.7 4.9-4.7 8.3 0 3.8 2.3 7.3 5.9 8.8-.7 2.2-1.7 4.3-3 6.2-1.8 2.7-3.7 5.3-6.7 5.4-1.4 0-2.4-.4-3.4-.8s-2.1-.9-3.8-.9c-1.8 0-2.9.5-4 .9-.9.4-1.9.8-3.1.8-2.8.1-5-2.9-6.9-5.5-3.7-5.4-6.6-15.3-2.7-22 1.8-3.3 5.2-5.3 9-5.5 1.6 0 3.2.6 4.5 1.1 1 .4 2 .8 2.7.8.7 0 1.6-.4 2.6-.8 1.7-.7 3.7-1.5 5.7-1.2 3.1.2 6.1 1.8 7.9 4.4z"/></symbol>
+  <symbol id="s-google-play" viewBox="0 0 202 56"><path fill="#FFF" d="M61.2 8.6c.8-.5 1.1-1.1 1.1-2 0-.7-.3-1.4-.8-1.9S60.3 4 59.4 4c-1.5 0-2.5.6-3 1.9l1 .6c.3-.9 1-1.3 2-1.3 1.1 0 1.7.6 1.7 1.5s-.7 1.5-1.8 1.5h-.8v1.1h1.1c1.2 0 1.9.6 1.9 1.6 0 .9-.7 1.6-2 1.6-1.2 0-1.9-.5-2.2-1.5l-1 .6c.4 1.2 1.5 2.1 3.2 2.1 1 0 1.7-.2 2.3-.7.6-.5.9-1.1.9-1.9 0-1.3-.6-2.1-1.5-2.5zm8.8-.7c-.6-.9-1.4-1.3-2.5-1.3-.9 0-1.7.3-2.3 1-.6.7-1 1.5-1 2.4s.3 1.8 1 2.4c.6.7 1.4 1 2.3 1 1.1 0 1.9-.4 2.5-1.3v1.1h1.1V6.8H70v1.1zm-2.3 4.5c-.7 0-1.2-.2-1.6-.7-.4-.5-.7-1-.7-1.7s.2-1.2.7-1.7c.4-.5 1-.7 1.6-.7.7 0 1.2.2 1.7.7.4.4.7 1 .7 1.7s-.2 1.2-.7 1.7c-.5.4-1.1.7-1.7.7zm10.1-2.5c.5-.3.7-.8.7-1.4 0-1.1-.7-1.8-2-1.8h-3v6.5h3.3c1.3 0 2.1-.8 2.1-1.8-.1-.7-.5-1.2-1.1-1.5zm-1.4-2.1c.7 0 1 .3 1 .8 0 .6-.3.9-1 .9h-1.8V7.8h1.8zm-1.9 4.5v-1.8h2.1c.7 0 1 .3 1 .9 0 .6-.4.9-1 .9h-2.1zM86 7.9c-.6-.9-1.4-1.3-2.5-1.3-.9 0-1.7.3-2.3 1-.6.7-1 1.5-1 2.4s.3 1.8 1 2.4 1.4 1 2.3 1c1.1 0 1.9-.4 2.5-1.3v1.1h1.1V6.8H86v1.1zm-2.4 4.5c-.7 0-1.2-.2-1.6-.7-.4-.5-.7-1-.7-1.7s.2-1.2.7-1.7c.4-.5 1-.7 1.6-.7.7 0 1.2.2 1.7.7.4.4.7 1 .7 1.7s-.2 1.2-.7 1.7c-.4.4-1 .7-1.7.7zm10.3-2.9h-3.4V6.8h-1.1v6.5h1.1v-2.7h3.4v2.7H95V6.8h-1.1v2.7zm2.7-2.7v1.1h2.2v5.4h1.1V7.9h2.2V6.8h-5.5zm12.3 1.1c-.6-.9-1.4-1.3-2.5-1.3-.9 0-1.7.3-2.3 1-.6.7-1 1.5-1 2.4s.3 1.8 1 2.4c.6.7 1.4 1 2.3 1 1.1 0 1.9-.4 2.5-1.3v1.1h1.1V6.8h-1.1v1.1zm-2.3 4.5c-.7 0-1.2-.2-1.6-.7-.4-.5-.7-1-.7-1.7s.2-1.2.7-1.7c.4-.5 1-.7 1.6-.7.7 0 1.2.2 1.7.7.4.4.7 1 .7 1.7s-.2 1.2-.7 1.7c-.5.4-1 .7-1.7.7zm11-2.5 2.6-3.2h-1.3l-2.3 2.9V6.8h-1.1v2.9l-2.3-2.9h-1.3l2.6 3.2-2.7 3.4h1.3l2.4-3.1v3.1h1.1v-3.1l2.4 3.1h1.3l-2.7-3.5zm5.6 1.4V6.8H122v6.5h.9l3.6-4.6v4.6h1.1V6.8h-.9l-3.5 4.5zm6.1-4.5v1.1h2.2v5.4h1.1V7.9h2.2V6.8h-5.5zm8.2 4.5V6.8h-1.1v6.5h.9l3.6-4.6v4.6h1.1V6.8h-.9l-3.6 4.5zm14.2-1.4c.5-.3.8-.8.8-1.5 0-1.1-.9-1.9-2.3-1.9-1.1 0-2 .5-2.4 1.4l.9.5c.3-.6.8-.9 1.5-.9s1.2.4 1.2.9c0 .6-.4.9-1 .9h-.7v1h1c.7 0 1.1.4 1.1.9 0 .6-.5 1-1.4 1-.9 0-1.4-.4-1.7-1.1l-1 .6c.4 1 1.3 1.6 2.6 1.6 1.6 0 2.5-.9 2.5-2 0-.5-.4-1.1-1.1-1.4z"/><path fill-rule="evenodd" clip-rule="evenodd" fill="#FFF" d="M67.3 33.5v3.1h7.3c-.1 1.4-.7 2.8-1.7 3.9-1.5 1.5-3.5 2.3-5.7 2.2-4.5 0-8.2-3.7-8.2-8.2s3.7-8.2 8.2-8.2c2.1 0 4.1.8 5.6 2.2l2.2-2.2c-2-2.1-4.8-3.2-7.7-3.2-4.1-.2-8 1.9-10.1 5.5-2.1 3.5-2.1 8 0 11.5s6 5.6 10.1 5.5c2.9.1 5.8-1 7.8-3.1 1.8-2 2.7-4.5 2.7-7.2 0-.6-.1-1.3-.2-1.9l-10.3.1zm18.8-2.2c-4 0-7.2 3.3-7.2 7.2 0 4 3.2 7.2 7.2 7.2s7.2-3.2 7.2-7.2c0-1.9-.7-3.8-2.1-5.2-1.3-1.3-3.2-2.1-5.1-2zm8.7 7.2c0-4 3.2-7.2 7.2-7.3 1.9 0 3.8.7 5.2 2.1 1.4 1.4 2.1 3.2 2.1 5.2 0 4-3.2 7.2-7.2 7.2-4.1 0-7.3-3.2-7.3-7.2zm2.9 1.9c.8 1.6 2.5 2.6 4.3 2.5 1.1 0 2.2-.5 3-1.3.8-.8 1.2-1.9 1.1-3.1 0-1.8-1.1-3.4-2.8-4.1-1.7-.7-3.6-.2-4.8 1.1-1.3 1.3-1.6 3.3-.8 4.9zm-15.9 0c.8 1.6 2.5 2.6 4.3 2.5 1.1 0 2.2-.5 3-1.3.8-.8 1.2-1.9 1.1-3.1 0-1.8-1.1-3.4-2.8-4.1-1.7-.7-3.6-.2-4.8 1.1-1.2 1.4-1.5 3.3-.8 4.9zm56.3-9.1c2.8.1 5.3 1.9 6.2 4.6l.4.8-9.7 4c.6 1.4 2 2.3 3.5 2.2 1.5 0 2.8-.8 3.6-2l2.5 1.7c-1.3 2-3.6 3.2-6 3.2-1.9 0-3.8-.7-5.1-2.1-1.4-1.4-2.1-3.2-2.1-5.1-.1-1.9.5-3.7 1.8-5.1 1.3-1.5 3.1-2.2 4.9-2.2zm-3.6 7c-.1-1.1.3-2.1 1-2.9.7-.8 1.7-1.3 2.8-1.3 1.1-.1 2.2.5 2.7 1.5l-6.5 2.7zm-4.7 7h-3.2V24h3.2v21.3zm-8.4-12.4h-.1c-1-1.1-2.4-1.7-3.8-1.7-3.9.2-6.9 3.4-6.9 7.2 0 3.9 3 7.1 6.9 7.2 1.5 0 2.9-.6 3.8-1.7h.1v1c0 2.8-1.5 4.3-3.9 4.3-1.6 0-3.1-1.1-3.6-2.6l-2.8 1.2c1.1 2.6 3.6 4.3 6.4 4.3 3.7 0 6.8-2.2 6.8-7.5V31.7h-2.9v1.2zm-3.6 10zm2.8-1.4c-.7.8-1.8 1.3-2.9 1.4-2.3-.2-4-2.1-4-4.4 0-2.3 1.7-4.2 4-4.4 1.1.1 2.1.6 2.9 1.4.7.8 1.1 1.9 1 3 .1 1.1-.2 2.2-1 3zM159.2 24h-7.6v21.3h3.2v-8.1h4.4c2.5.2 4.8-1 6.1-3.2 1.3-2.1 1.3-4.8 0-6.9-1.2-2-3.6-3.2-6.1-3.1zm-4.4 10.2h4.4l.1.1c2 0 3.6-1.6 3.6-3.6s-1.6-3.6-3.6-3.6h-4.5v7.1zm24-3c-2.4-.1-4.6 1.1-5.7 3.2l2.8 1.2c.6-1 1.7-1.7 2.9-1.6.8-.1 1.6.1 2.3.7.6.5 1 1.3 1.1 2.1v.2c-1-.5-2.2-.8-3.3-.8-3 0-6.1 1.7-6.1 4.8.1 1.3.7 2.6 1.6 3.5 1 .9 2.3 1.3 3.6 1.2 1.6.1 3.2-.7 4.1-2h.1v1.7h3.1v-8.2c.1-3.8-2.8-6-6.5-6zM176 41c0 1.3 1.4 1.8 2.5 1.8l.1.1c1.9 0 3.5-1.5 3.7-3.4-.9-.5-1.9-.7-2.9-.7-1.6 0-3.4.5-3.4 2.2zm20.5-9.3-3.6 9.2h-.1l-3.8-9.2h-3.4l5.7 12.9-3.2 7.2h3.3l8.7-20.1h-3.6zm-25.4 13.6h-3.2V24h3.2v21.3z"/><path fill="#00d3ff" d="M2.7 6.1c-.6.7-.9 1.6-.8 2.4V47c-.1.9.2 1.8.8 2.4l.1.1L24.3 28v-.5L2.8 6l-.1.1z"/><path fill="#ffcb00" d="M31.5 35.2 24.3 28v-.5l7.1-7.2.2.1 8.5 4.8c2.4 1.4 2.4 3.6 0 5L31.6 35l-.1.2z"/><path fill="#f63449" d="m31.7 35.1-7.3-7.3L2.7 49.4c1 .9 2.5.9 3.6.1l25.4-14.4"/><path fill="#00f076" d="M31.7 20.4 6.3 6c-1.1-.8-2.6-.8-3.7.1l21.7 21.7 7.4-7.4z"/><path opacity=".2" fill="#FFF" d="M31.5 35 6.3 49.3c-1 .8-2.4.8-3.5 0l-.1.1.1.1c1 .8 2.4.8 3.5 0l25.4-14.4-.2-.1z"/><path opacity=".12" fill-rule="evenodd" clip-rule="evenodd" fill="#FFF" d="m31.5 35 8.7-4.9c.9-.4 1.5-1.3 1.7-2.3-.1 1.1-.8 2-1.7 2.5l-8.5 4.8-.2-.1zM1.9 47.1c0 .8.3 1.5.8 2.1l.1.1-.1.1c-.6-.6-.9-1.5-.8-2.3zm0 0s0-.1 0 0v-.3.3z"/><path opacity=".25" fill="#FFF" d="m6.3 6.3 33.9 19.3c.9.4 1.5 1.3 1.7 2.3-.1-1.1-.8-2-1.7-2.5L6.3 6c-2.5-1.4-4.4-.2-4.4 2.6v.3c0-2.9 2-4 4.4-2.6z"/></symbol>
+  <symbol id="i-crumb" viewBox="0 0 6 9"><path d="M1.5 8.5c-.3 0-.5-.1-.7-.3-.4-.4-.4-1 0-1.4l2.3-2.3L.8 2.2C.4 1.8.4 1.2.8.8s1-.4 1.4 0l3.7 3.7-3.7 3.7c-.2.2-.5.3-.7.3z"/></symbol>
+  <symbol id="i-delivery" viewBox="0 0 29 20"><path fill="currentColor" stroke="none" d="M0 0v1.8h17v13.6h-5.5c-.2-.8-.6-1.5-1.3-2-.6-.5-1.4-.8-2.2-.8-.8 0-1.6.3-2.2.8-.6.5-1.1 1.2-1.3 2h-1v-4.5H1.8v6.4h2.8c.2.8.6 1.5 1.3 2 .6.4 1.4.7 2.2.7.8 0 1.6-.3 2.2-.8.6-.5 1.1-1.2 1.3-2H19c.2.8.6 1.5 1.3 2 .6.5 1.4.8 2.2.8.8 0 1.6-.3 2.2-.8.6-.5 1.1-1.2 1.3-2h2.8V9.9l-.1-.1-2-6.1h-7.8V0H0zm.9 3.6v1.8H9V3.6H.9zm17.9 1.9h6.5l1.5 4.7v5.3h-1c-.2-.8-.6-1.5-1.3-2-.6-.5-1.4-.8-2.2-.8-.8 0-1.6.3-2.2.8-.6.5-1.1 1.2-1.3 2h-.1v-10zm-17 1.8v1.8h5.4V7.3H1.8zm6.3 7.2c.2 0 .5 0 .7.1.2.1.4.2.6.4.2.2.3.4.4.6.1.2.1.5.1.7 0 .2 0 .5-.1.7-.1.2-.2.4-.4.6-.2.2-.4.4-.6.5-.2.1-.5.1-.7.1-.2 0-.5 0-.7-.1-.2-.1-.4-.3-.6-.4-.2-.2-.3-.4-.4-.6-.1-.2-.1-.5-.1-.7 0-.2 0-.5.1-.7.1-.2.2-.4.4-.6.2-.2.4-.3.6-.4.2-.1.4-.2.7-.2zm14.3 0c.2 0 .5 0 .7.1.2.1.4.2.6.4.2.2.3.4.4.6.1.2.1.5.1.7 0 .2 0 .5-.1.7-.1.2-.2.4-.4.6-.2.2-.4.3-.6.4-.2.1-.5.1-.7.1-.2 0-.5 0-.7-.1-.2-.1-.4-.2-.6-.4-.2-.2-.3-.4-.4-.6-.1-.2-.1-.5-.1-.7 0-.2 0-.5.1-.7.1-.2.2-.4.4-.6.2-.2.4-.3.6-.4.2 0 .5-.1.7-.1z"/></symbol><symbol id="i-equipment" viewBox="0 -1 20 18"><path fill="currentColor" stroke="none" d="M0 5v6c0 .92.746 1.667 1.667 1.667H2.5L1.667 16h1.666l.834-3.333h11.666L16.667 16h1.666l-.833-3.333h.833c.92 0 1.667-.746 1.667-1.666v-6H0Zm18.333 6.001h-2.5V9.334a.833.833 0 1 0-1.666 0V11H12.5V9.334a.833.833 0 1 0-1.667 0V11H9.167V9.333a.833.833 0 1 0-1.667 0V11H5.833V9.334a.833.833 0 1 0-1.666 0V11h-2.5V6.667h16.666V11ZM4.164 3.333 4.997 0h1.667l-.833 3.333H4.164Zm3.336 0L8.333 0H10l-.833 3.333H7.5Zm3.336 0L11.669 0h1.667l-.833 3.333h-1.667Zm3.332 0L15.001 0h1.667l-.833 3.333h-1.667Z"/></symbol><symbol id="i-minus" viewBox="0 0 12 2"><path fill="currentColor" stroke="none" d="M12 .063H0v1.875h12V.063Z"/></symbol><symbol id="i-plus" viewBox="0 0 18 18"><path fill="currentColor" stroke="none" d="M8 8V0h2v8h8v2h-8v8H8v-8H0V8h8Z"/></symbol><symbol id="i-chev" viewBox="0 0 7 11"><path fill="currentColor" stroke="none" d="M1.5 10.9.1 9.5l4-4-4-4L1.5.1l5.4 5.4z"/></symbol><symbol id="i-snow" viewBox="2.6 1.6 18.8 20.8"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5"/><path d="M9.6 3.9 12 6.1l2.4-2.2M9.6 20.1 12 17.9l2.4 2.2M4.3 10.2l3.1-1 -.7-3.2M19.7 13.8l-3.1 1 .7 3.2M6.7 18l.7-3.2-3.1-1M17.3 6l-.7 3.2 3.1 1"/></g></symbol><symbol id="i-star-h" viewBox="0 0 36 35"><defs><linearGradient id="hg"><stop offset=".6" stop-color="currentColor"/><stop offset=".6" stop-color="#D4D2D0"/></linearGradient></defs><path fill="url(#hg)" stroke="none" d="M17.524.464a.5.5 0 0 1 .951 0l3.903 12.01a.5.5 0 0 0 .476.346h12.628a.5.5 0 0 1 .294.904L25.56 21.147a.5.5 0 0 0-.181.56l3.902 12.01a.5.5 0 0 1-.77.559l-10.216-7.423a.5.5 0 0 0-.588 0L7.49 34.276a.5.5 0 0 1-.77-.56l3.903-12.01a.5.5 0 0 0-.181-.559L.224 13.724a.5.5 0 0 1 .294-.904h12.628a.5.5 0 0 0 .476-.346L17.524.464Z"/></symbol>
+</svg>
+
+<!-- ======================= HEADER ======================= -->
+<header class="header" id="header">
+  <div class="header__wrapper">
+    <button class="sq plain" data-stub="Меню" aria-label="Меню"><svg width="24" height="15" aria-hidden="true"><use href="#s-burger"/></svg></button>
+    <a target="_blank" rel="noopener" href="https://mrgrill.ua/" class="header__logo" aria-label="Mr.Grill — на головну"><svg><use href="#logo"/></svg></a>
+    <div class="header__catalog">
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/produkti/" class="h-btn red"><svg width="17" height="17" aria-hidden="true"><use href="#s-circles"/></svg>Каталог<svg width="17" height="17" aria-hidden="true"><use href="#s-arrow-down"/></svg></a>
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/start-business" class="h-btn h-biz"><svg width="24" height="24" aria-hidden="true"><use href="#s-start-business"/></svg>Почати бізнес</a>
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/start-business" class="sq line h-biz-s" aria-label="Почати бізнес" title="Почати бізнес"><svg width="24" height="24" aria-hidden="true"><use href="#s-start-business"/></svg></a>
+    </div>
+    <nav class="header__menu" aria-label="Головне меню">
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/faq" class="menu__link">Часті запитання</a>
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/delivery-and-payment" class="menu__link">Доставка та оплата</a>
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/equipment-rent" class="menu__link">Оренда обладнання</a>
+      <a target="_blank" rel="noopener" href="https://mrgrill.ua/contacts" class="menu__link">Контакти</a>
+    </nav>
+    <div class="header__additional">
+      <div class="header__info">
+        <div class="dd tel">
+          <button class="dd-b" data-dd aria-expanded="false">+38 (050) 307 07 91<svg width="10" height="7" aria-hidden="true"><use href="#s-arrow-down"/></svg></button>
+          <div class="dd-c">
+            <div class="cb-top"><span class="cb-ic"><svg width="22" height="22" aria-hidden="true"><use href="#s-phone"/></svg></span><div class="cb-in"><a href="tel:+380503070791">+38 (050) 307 07 91</a><span>Графік роботи</span><span>9:00 - 18:00 Пн-Сб</span></div></div>
+            <div class="cb-or">або</div>
+            <button class="btn btn-red" data-stub="Замовлення дзвінка">Чекаю дзвінка</button>
+          </div>
+        </div>
+        <div class="dd lang">
+          <button class="dd-b" data-dd aria-expanded="false" aria-label="Мова: українська">UA<svg width="10" height="7" aria-hidden="true"><use href="#s-arrow-down"/></svg></button>
+          <div class="dd-c"><span class="on">UA</span><a target="_blank" rel="noopener" href="https://mrgrill.ua/ru/produkti/sosiski-dlya-hot-dogiv/sosiski-premera/">RU</a><a target="_blank" rel="noopener" href="https://mrgrill.ua/en/produkti/sosiski-dlya-hot-dogiv/wieners-premiere/">EN</a></div>
+        </div>
+      </div>
+      <div class="header__actions">
+        <button class="sq" data-stub="Пошук" aria-label="Пошук"><svg width="22" height="22" aria-hidden="true"><use href="#s-search"/></svg></button>
+        <a target="_blank" rel="noopener" href="https://mrgrill.ua/cabinet/orders" class="sq" aria-label="Особистий кабінет" title="Перейти до особистого кабінету"><svg width="22" height="22" aria-hidden="true"><use href="#s-user-login"/></svg></a>
+        <a target="_blank" rel="noopener" href="https://mrgrill.ua/favorites" class="sq fav-l" aria-label="Обране" title="Перейти до вибраних"><svg width="22" height="20" aria-hidden="true"><use href="#s-favorite"/></svg><span class="badge" id="favBadge">0</span></a>
+        <button class="sq" data-stub="Кошик" aria-label="Кошик"><svg width="24" height="22" aria-hidden="true"><use href="#s-cart"/></svg><span class="badge" id="cartBadge">0</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="crumbs" aria-label="Хлібні крихти">
+    <a href="#">Головна</a><svg class="sep" viewBox="0 0 6 9" aria-hidden="true"><use href="#i-crumb"/></svg>
+    <a href="#">Каталог товарів</a><svg class="sep" viewBox="0 0 6 9" aria-hidden="true"><use href="#i-crumb"/></svg>
+    <span aria-current="page">Сосиски для хот-догів</span>
+  </nav>
+
+  <!-- ======================= ВЕРХНІЙ БЛОК ======================= -->
+  <section class="top">
+    <!-- 1. Галерея -->
+    <div class="col">
+      <div class="card gallery" id="gallery">
+        <button class="fav g-fav" data-fav="main" aria-label="В обране"><svg class="icon"><use href="#i-heart"/></svg></button>
+        <div class="g-stage" id="gStage">
+          <div class="g-track" id="gTrack">
+            <div class="g-slide"><img src="assets/premiera-1.jpg" alt="Сосиски «Прем’єра»"></div>
+            <div class="g-slide"><img src="assets/premiera-2.jpg" alt="Сосиски «Прем’єра» у вакуумній упаковці"></div>
+            <div class="g-slide v">
+              <button class="g-video" id="gVideo" aria-label="Відтворити відео: інструкція з приготування хот-догів на контактному грилі">
+                <span class="fr"><img src="https://i.ytimg.com/vi/wtn1ZKh8eso/maxresdefault.jpg" alt="">
+                <span class="play"><i><svg viewBox="0 0 24 24" width="30" height="30"><path fill="#fff" d="M8 5v14l11-7z"/></svg></i></span></span>
+                <span class="cap">Відеоінструкція<small>Готуємо хот-доги на контактному грилі</small></span>
+              </button>
+            </div>
+          </div>
+          <button class="g-zoom" id="gZoom" aria-label="Збільшити фото"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5M10.5 7.5v6M7.5 10.5h6"/></svg></button>
+          <button class="g-arrow prev" id="gPrev" aria-label="Попереднє фото"><svg class="icon"><use href="#i-left"/></svg></button>
+          <button class="g-arrow next" id="gNext" aria-label="Наступне фото"><svg class="icon"><use href="#i-right"/></svg></button>
+        </div>
+        <div class="g-thumbs" id="gThumbs">
+          <button class="g-thumb on" aria-label="Фото 1"><img src="assets/premiera-1.jpg" alt=""></button>
+          <button class="g-thumb" aria-label="Фото 2"><img src="assets/premiera-2.jpg" alt=""></button>
+          <button class="g-thumb vid" aria-label="Відео"><img src="https://i.ytimg.com/vi/wtn1ZKh8eso/mqdefault.jpg" alt=""></button>
+        </div>
+        <div class="g-dots" id="gDots"><i class="on"></i><i></i><i></i></div>
+      </div>
+    </div>
+
+    <!-- 2. Покупка + характеристики + опис -->
+    <div class="col scrolly">
+      <div class="card buy" id="buy">
+        <div class="p-head"><h1 class="p-title">Сосиски для хот догів “Прем’єра”</h1><button class="p-rate" data-open="reviews"><span class="stars" data-stars="4.6"></span><span class="r-n">4.6 · 32 відгуки</span></button></div>
+        <div class="p-price">
+          <div><div class="price-main"><span class="price-now" id="pNow">20,97 ₴/шт</span><span class="price-old" id="pOld" hidden></span></div><span class="price-kg" id="pKg">279,60 ₴/кг</span></div>
+          <span class="stock"><svg class="ok" viewBox="0 0 16 16"><rect width="16" height="16" rx="6" fill="#009345"/><path d="m11.437 5-5.268 6L4 8.93" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>В наявності</span>
+        </div>
+
+        <div class="lbl">Розмір</div>
+        <div class="sizes" id="sizes" role="radiogroup" aria-label="Розмір"></div>
+
+        <div class="lbl"><span>Фасовка</span></div>
+        <div class="packs" id="packs" role="radiogroup" aria-label="Фасовка"></div>
+
+        <div class="cta">
+          <div class="qty" data-qty>
+            <button data-dec aria-label="Менше"><svg class="icon"><use href="#i-minus"/></svg></button><output>01</output><button data-inc aria-label="Більше"><svg class="icon"><use href="#i-plus"/></svg></button>
+          </div>
+          <button class="btn btn-red" data-buy><span class="b-t"><span class="b-l">Купити</span><span class="b-s"></span></span><svg class="icon"><use href="#i-cart"/></svg></button>
+        </div>
+        <p class="incart" id="inCart"></p>
+        <div class="more-info">
+          <button data-open="specs"><span>Характеристики</span><svg class="icon"><use href="#i-chev"/></svg></button>
+          <button data-open="desc"><span>Опис і склад</span><svg class="icon"><use href="#i-chev"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Знадобиться + банер + переваги -->
+    <div class="col col-need scrolly">
+      <div class="need-wrap">
+        <div class="need-h">
+          <h2>Для хот-дога знадобиться</h2>
+          <button class="link" data-open="need">Всі (<span id="needCount">7</span>)</button>
+        </div>
+        <div class="need-grid" id="needGrid"></div>
+      </div>
+      <div class="side-extra">
+        <div class="card perks-card">
+          <div class="perks">
+          <a href="#" class="perk"><svg class="icon"><use href="#i-delivery"/></svg>Доставляємо до 5 разів/тиж. Безкоштовна доставка при замовленні від 1500 грн</a>
+          <a href="#" class="perk"><svg class="icon"><use href="#i-equipment"/></svg>Оренда обладнання від 83 грн/міс</a>
+          <a href="#" class="perk" data-open="specs"><svg class="icon"><use href="#i-snow"/></svg>Зберігається 270 днів у заморозці при -18 °С</a>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= З ЦИМ ТОВАРОМ КУПУЮТЬ ======================= -->
+  <section class="sec">
+    <div class="sec-h"><h2>З цим товаром купують</h2><div class="arrows" data-for="railWith"><button data-dir="-1" aria-label="Назад"><svg class="icon"><use href="#i-left"/></svg></button><button data-dir="1" aria-label="Далі"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <div class="rail" id="railWith"></div>
+  </section>
+
+  <!-- ======================= ПІСЛЯ «З ЦИМ ТОВАРОМ КУПУЮТЬ»: контент + міні-картка, що супроводжує скрол ======================= -->
+  <div class="below">
+  <div class="below-main" id="belowMain">
+  <!-- ======================= БАНЕР ======================= -->
+  <section class="sec">
+    <a href="#" class="promo" aria-label="Новинка! Оновлена лінійка соусів Mr.Grill">
+      <span class="pic"><img src="assets/banner-sauces.webp?v=2" width="2000" height="378" alt=""></span>
+      <span class="tx"><svg><use href="#logo"/></svg><i></i><b>Оновлена</b>лінійка соусів</span>
+    </a>
+  </section>
+
+  <!-- ======================= ВІДГУКИ ======================= -->
+  <section class="sec" id="reviews">
+    <div class="sec-h"><h2>Відгуки та оцінки</h2></div>
+    <div class="reviews">
+      <div>
+        <div class="score"><b>4.6</b><span class="stars" data-stars="4.6"></span></div>
+        <p class="based">Основано на оцінках з <span id="rvCount">32</span> відгуків</p>
+        <button class="btn btn-dark" data-open="review">Написати відгук</button>
+      </div>
+      <div>
+        <div id="rvList"></div>
+        <button class="more-rv" id="moreRv">Показати більше відгуків<svg class="icon" viewBox="0 0 24 24" style="width:16px"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= РЕКОМЕНДОВАНІ ======================= -->
+  <section class="sec">
+    <div class="sec-h"><h2>Рекомендовані товари</h2><div class="arrows" data-for="railRec"><button data-dir="-1" aria-label="Назад"><svg class="icon"><use href="#i-left"/></svg></button><button data-dir="1" aria-label="Далі"><svg class="icon"><use href="#i-right"/></svg></button></div></div>
+    <div class="rail" id="railRec"></div>
+  </section>
+
+  <!-- ======================= ПЕРЕГЛЯНУТІ ======================= -->
+  <section class="sec">
+    <div class="sec-h"><h2>Переглянуті товари</h2></div>
+    <div class="seen" id="seen"></div>
+  </section>
+  </div>
+
+  <aside class="below-side" aria-label="Обраний товар">
+    <div class="card mc" id="mc">
+      <button class="fav" data-fav="main" aria-label="В обране"><svg class="icon"><use href="#i-heart"/></svg></button>
+      <button class="mc-im" data-top aria-label="Повернутися до фото товару"><img src="assets/premiera-1.jpg" alt=""></button>
+      <button class="mc-t" data-top>Сосиски для хот догів “Прем’єра”</button>
+      <div class="mc-v"><span id="mcVar"></span><button data-top>Змінити</button></div>
+      <div class="price-main"><span class="price-now" id="mcNow"></span><span class="price-old" id="mcOld"></span></div>
+      <div class="qty" data-qty><button data-dec aria-label="Менше"><svg class="icon"><use href="#i-minus"/></svg></button><output>01</output><button data-inc aria-label="Більше"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+      <button class="btn btn-red" data-buy><span class="b-t"><span class="b-l">Купити</span><span class="b-s"></span></span><svg class="icon"><use href="#i-cart"/></svg></button>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="ft-grid ft-top">
+      <div class="ft-c">
+        <div><div class="ft-t">Відділ продажу</div><a href="tel:+380503070791" class="ft-phone">+38 (050) 307 07 91</a><a href="mailto:sales@premierfood.com.ua" class="ft-mail">sales@premierfood.com.ua</a></div>
+        <div class="ft-hours"><div class="ft-t">Графік роботи</div><b>9:00 - 18:00 Пн-Сб</b></div>
+        <img class="ft-medal" src="assets/footer-medal.png" width="133" height="132" loading="lazy" alt="№1 Вибір року 2025">
+      </div>
+      <ul class="ft-links"><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/produkti/">Каталог продукції</a></li><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/equipment-rent">Оренда обладнання</a></li><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/delivery-and-payment">Доставка та оплата</a></li><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/about">Про компанію</a></li></ul>
+      <ul class="ft-links"><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/blog/">Блог</a></li><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/training">Прокачай точку</a></li><li><a target="_blank" rel="noopener" href="https://mrgrill.ua/contacts">Контакти</a></li><li><a target="_blank" rel="noopener" href="https://www.youtube.com/@MrGrillUA/videos">Інструкції</a></li></ul>
+      <div class="ft-soc">
+        <a target="_blank" rel="noopener" href="https://www.facebook.com/Mr.Grill.HotDog/" aria-label="Facebook"><svg><use href="#s-facebook"/></svg></a>
+        <a target="_blank" rel="noopener" href="https://www.instagram.com/mr.grill.ua/" aria-label="Instagram"><svg><use href="#s-instagram"/></svg></a>
+        <a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCDjmsmL7DdNn9HP9IO0F81w" aria-label="YouTube"><svg><use href="#s-youtube"/></svg></a>
+      </div>
+    </div>
+    <div class="ft-grid ft-bot">
+      <div class="ft-copy"><p><span class="brand">Mr.Grill</span> © 2022-2026. Усі права захищено</p><p>Ознайомитися з <a target="_blank" rel="noopener" href="https://mrgrill.ua/privacy-policy">політикою конфіденційності</a> та <a target="_blank" rel="noopener" href="https://mrgrill.ua/rules-of-use">правилами користування</a> сайту</p></div>
+      <div class="ft-dev">By <a target="_blank" rel="noopener" href="https://wezom.com.ua/ua/razrabotka_sajtov">Wezom</a></div>
+      <img class="ft-app" src="assets/footer-app.webp" width="260" height="203" loading="lazy" alt="Мобільний застосунок Mr.Grill">
+      <div class="ft-get"><div class="ft-t">Мобільний додаток</div><div class="ft-dl">
+        <a target="_blank" rel="noopener" href="https://apps.apple.com/app/id1499335222" aria-label="Завантажити з App Store"><svg><use href="#s-app-store"/></svg></a>
+        <a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.mr.grill.grill_app" aria-label="Завантажити з Google Play"><svg><use href="#s-google-play"/></svg></a>
+      </div></div>
+    </div>
+  </div>
+</footer>
+
+<!-- мобільна липка панель купівлі -->
+<div class="mbar" id="mbar">
+  <div class="qty" data-qty><button data-dec aria-label="Менше"><svg class="icon"><use href="#i-minus"/></svg></button><output>01</output><button data-inc aria-label="Більше"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+  <button class="btn btn-red" data-buy><span class="b-t"><span class="b-l">Купити</span><span class="b-s"></span></span><svg class="icon"><use href="#i-cart"/></svg></button>
+</div>
+
+<!-- ======================= БІЧНІ ПАНЕЛІ ======================= -->
+<div class="ov" id="ov"></div>
+
+<aside class="drawer" id="d-info" role="dialog" aria-modal="true" aria-label="Про товар">
+  <div class="d-grab"></div>
+  <div class="d-head"><div><div class="d-tabs" role="tablist"><button class="d-tab on" role="tab" data-tab="specs">Характеристики</button><button class="d-tab" role="tab" data-tab="desc">Опис</button><button class="d-tab" role="tab" data-tab="reviews">Відгуки</button></div><p data-pname></p></div><button class="d-x" data-close aria-label="Закрити"><svg class="icon"><use href="#i-x"/></svg></button></div>
+  <div class="d-body d-panel" id="specsFull" data-panel="specs"></div>
+  <div class="d-body d-panel" data-panel="reviews" hidden>
+    <div class="d-score"><b>4.6</b><span class="stars" data-stars="4.6"></span><span id="dRvCount">32 відгуки</span></div>
+    <div id="rvMini"></div>
+    <div class="d-actions"><button class="btn btn-dark" data-open="review">Написати відгук</button><button class="btn btn-line" id="allRv">Усі відгуки</button></div>
+  </div>
+  <div class="d-body d-text d-panel" data-panel="desc" hidden>
+    <p>Перша і найбільш улюблена сосиска у хот-догах з АЗС вже понад 18 років! Стримане поєднання відібраної яловичини та ніжного курячого філе зі спеціями робить сосиску універсальною та неймовірно смачною, незалежно від вподобань клієнта.</p>
+    <h3>Як вибрати сосиски для хот-догів?</h3>
+    <p>Безумовно, смак та склад — дві визначальні характеристики, коли потрібно купити сосиску для хот-догу. Комусь більше подобаються ніжні молочні сосиски, а хтось віддає перевагу варіанту із додаванням сиру.</p>
+    <p>Також важливо вибрати надійних постачальників сосисок для хот-догів. Це стане головною гарантією безпечного та корисного для здоров'я складу.</p>
+    <p>Однак велике значення мають не тільки смакові якості та інгредієнти, а й діаметр, довжина. Наприклад, сосиска для французького хот-догу, купити яку можна у нашому магазині, має діаметр 23 чи 30 мм. Важливо, щоб розміри відповідали булочці.</p>
+    <h3>Де придбати сосиски для французького хот-догу?</h3>
+    <p>Якщо ви хочете відкрити бізнес з виготовлення фаст-фуду або мрієте побалувати домочадців смачною їжею, купити сосиски для хот-догу у звичайному магазині — не найкраще рішення. Ненатуральна обгортка, сумнівний склад, маленький термін зберігання — все це не найкраще позначиться на результаті.</p>
+    <p>Відомі виробники інгредієнтів для хот-догів, такі як Mr.Grill, пропонують заморожену продукцію з тривалим терміном зберігання. Мінімальне замовлення відсутнє, тому ви можете придбати абсолютно будь-яку кількість товарів.</p>
+    <h3>Асортимент сосисок для хот-догів Mr.Grill</h3>
+    <p>В асортименті магазину Mr.Grill представлені найкращі сосиски для хот-догів, купити які можна оптом та в роздріб. Довжина їх становить від 16 до 26 см, а діаметр — 23 або 30 мм.</p>
+    <p>Найважливіша перевага нашої продукції в тому, що вона виготовлена із натурального м'яса. Свинина, куряче філе, яловичина — вибирайте варіанти, які найбільше подобаються.</p>
+    <h3>Як вибрати постачальника сосисок для хот-догів?</h3>
+    <p>Вибираючи надійного виробника, ви зробите абсолютно правильний вибір. Якщо вашою метою є відкриття бізнесу, зверніть увагу на стабільність поставок, наявність сертифікатів якості та умови доставки.</p>
+  </div>
+</aside>
+
+
+<aside class="drawer" id="d-need" role="dialog" aria-modal="true" aria-labelledby="t-need">
+  <div class="d-grab"></div>
+  <div class="d-head"><div><h2 id="t-need">Для хот-дога знадобиться</h2></div><button class="d-x" data-close aria-label="Закрити"><svg class="icon"><use href="#i-x"/></svg></button></div>
+  <div class="d-body"><div class="d-grid" id="needFull"></div></div>
+  <div class="d-foot"><div class="sum">Обрано: <span id="pickCount">0</span><b id="pickSum">0 ₴</b></div><button class="btn btn-red" id="pickAdd">Додати в кошик</button></div>
+</aside>
+
+<aside class="drawer" id="d-review" role="dialog" aria-modal="true" aria-labelledby="t-review">
+  <div class="d-grab"></div>
+  <div class="d-head"><div><h2 id="t-review">Написати відгук</h2><p data-pname></p></div><button class="d-x" data-close aria-label="Закрити"><svg class="icon"><use href="#i-x"/></svg></button></div>
+  <div class="d-body">
+    <form class="form" id="rvForm">
+      <label>Ваша оцінка<div class="rate-in" id="rateIn"></div></label>
+      <label>Ім'я<input name="name" required placeholder="Як до вас звертатися"></label>
+      <label>Відгук<textarea name="text" rows="6" required placeholder="Що сподобалось, а що можна покращити?"></textarea></label>
+      <button class="btn btn-red" type="submit">Надіслати відгук</button>
+    </form>
+  </div>
+</aside>
+
+<div class="lb" id="vb" role="dialog" aria-modal="true" aria-label="Відеоінструкція"><div class="vb-f" id="vbF"></div><button class="lb-x" id="vbX" aria-label="Закрити"><svg class="icon"><use href="#i-x"/></svg></button></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Перегляд фото">
+  <img id="lbImg" src="" alt="">
+  <button class="lb-x" id="lbX" aria-label="Закрити"><svg class="icon"><use href="#i-x"/></svg></button>
+  <button class="lb-p" id="lbP" aria-label="Попереднє"><svg class="icon"><use href="#i-left"/></svg></button>
+  <button class="lb-n" id="lbN" aria-label="Наступне"><svg class="icon"><use href="#i-right"/></svg></button>
+  <span class="lb-c" id="lbC"></span>
+</div>
+
+<div class="toast" id="toast" role="status"><i><svg class="icon" style="width:14px;height:14px;stroke:#fff;stroke-width:3"><use href="#i-check"/></svg></i><span id="toastText"></span><a href="#">У кошик</a></div>
+
+<script>
+/* =========================================================
+   ДАНІ (легко замінити на реальні)
+   ========================================================= */
+const PRODUCT='Сосиски «Прем’єра»';
+const VIDEO_ID='wtn1ZKh8eso'; /* YouTube: інструкція з приготування на контактному грилі */
+/* дані з mrgrill.ua, 30.12.2026. unit — ціна за шт, pack — за упаковку, box — упаковок у ящику, old — стара ціна за шт (якщо є акція) */
+const SIZES=[
+  {len:'18 см',d:'Ø23мм / 18см',w:'750 г',unitW:75,inPack:10,box:14,unit:20.97,pack:209.70,kg:279.60,use:'звичайний'},
+  {len:'21 см',d:'Ø23мм / 21см',w:'885 г',unitW:88,inPack:10,box:12,unit:24.77,pack:247.74,kg:281.52,use:'звичайний'},
+  {len:'26 см',d:'Ø23мм / 26см',w:'865 г',unitW:108,inPack:8,box:14,unit:30.25,pack:241.98,kg:280.07,use:'великий'}
+];
+const PACKS=[{name:'Ящик',box:true},{name:'Упаковка',box:false}];
+const packsIn=(s,p)=>p.box?s.box:1;
+const sumP=(s,p)=>Math.round(s.pack*packsIn(s,p)*100)/100;
+const FREE_SHIP=1500;
+const IMG='assets/';
+/* zoom — збільшення фото в «Для хот-дога знадобиться»: [у панелі, у правій колонці, зсув X %, зсув Y %, скільки % зрізати зверху — там намальовані значки], щоб прибрати білі поля */
+const ITEMS={
+  /* «Для хот-дога знадобиться» — дані й фото з mrgrill.ua, 30.12.2026 */
+  bunDark:{n:'Булка для хот-дога Mr.Grill темна (30 шт)',p:8.94,u:'шт',img:'need-bun-dark.webp',zoom:[1.6,1.75,3.3,-3.1,22]},
+  mayo:{n:'Майонез "Преміум" 50%',p:73.92,u:'шт',img:'need-mayo.webp',zoom:[1.55,2.3,-0.8,-2.6]},
+  ketchup:{n:'Кетчуп "Томатний класік"',p:60.36,u:'шт',img:'need-ketchup.webp',zoom:[1.55,2.3,-0.9,-2.7]},
+  mustard:{n:'Гірчиця "Делікатесна"',p:65.64,u:'шт',img:'need-mustard.webp',zoom:[1.55,2.3,-0.7,-2.4]},
+  hdPack:{n:'Упаковка для хот-дога, 100 шт',p:0.40,u:'шт',img:'need-hotdog-pack.webp',zoom:[1.28,1.8,0.2,0.1]},
+  instr:{n:'Плакат А4 "Пам\'ятка - інструкція"',p:0.06,u:'шт',img:'need-instruction.webp',zoom:[1.5,2,-0.5,-1.9]},
+  /* «З цим товаром купують» — дані й фото з mrgrill.ua, 30.12.2026 */
+  bagGrain:{n:'Булка для французького хот-дога зернова (40 шт)',p:9.48,u:'шт',img:'with-baget-grain.webp',meta:'18см / 60г'},
+  bagXxl:{n:'Картопляна булка для французького хот-дога біла XXL (50 шт)',p:13.98,u:'шт',img:'with-baget-xxl.webp',meta:'22см / 95г'},
+  brioche:{n:'Булочка бріош для хот-догу (80 шт)',p:12.48,u:'шт',img:'with-brioche.webp',meta:'14см / 60г'},
+  usBun:{n:'Булочка для хот-дога з надрізом (40 шт)',p:10.50,u:'шт',img:'with-american-bun.webp',zoom:[1.6,1.8,0,1,22],meta:'17см / 80г'},
+  cucumber:{n:'Закуска огіркова з гірчицею та паприкою',p:88.68,u:'уп',img:'with-cucumber.webp',meta:'350г'},
+  /* «Рекомендовані товари» — дані й фото з mrgrill.ua, 30.12.2026 */
+  teaBuck:{n:'Чай обліпіховий з імбирем та бадьяном, концентрований (12 шт)',p:25.62,u:'шт',img:'rec-tea-buckthorn.webp',meta:'50г'},
+  sandSalami:{n:'Сендвіч "З салямі"',p:41.64,u:'шт',img:'rec-sandwich-salami.webp',meta:'150г'},
+  teaRasp:{n:'Чай малиновий з імбирем та корицею, концентрований (12 шт)',p:25.62,u:'шт',img:'rec-tea-raspberry.webp',meta:'50г'},
+  sandHam:{n:'Сендвіч "З шинкою"',p:43.74,u:'шт',img:'rec-sandwich-ham.webp',meta:'150г'},
+  paniniBacon:{n:'Паніні з беконом, заморожене',p:46.26,u:'шт',img:'rec-panini-bacon.webp',meta:'21см / 165г'},
+  /* «Переглянуті товари» — дані й фото з mrgrill.ua, 30.12.2026 */
+  poster:{n:'Плакат А4 "Макаронси"',p:0.06,u:'шт',img:'seen-poster-makaronsy.webp'},
+  prem18:{n:'Сосиски "Прем\'єра" 18 см',p:20.97,u:'шт',img:'seen-premiera-18.webp'},
+  prem26:{n:'Сосиски "Прем\'єра" 26 см',p:30.25,u:'шт',img:'seen-premiera-26.webp'}
+};
+const NEED=['bunDark','mayo'];                     /* у правій колонці — один ряд */
+const BUNDLE=['bunDark','mayo','ketchup','mustard'];  /* набір, обраний за замовчуванням у панелі */
+const NEED_ALL=['bunDark','mayo','ketchup','mustard','usBun','hdPack','instr'];
+const WITH=['bagGrain','bagXxl','brioche','usBun','cucumber'];
+const REC=['teaBuck','sandSalami','teaRasp','sandHam','paniniBacon'];
+const SEEN=['poster','prem18','prem26'];
+const SPECS=s=>[
+  ['Основні',[['Кількість в упаковці',s.inPack+' шт'],['Для хот-дога',s.use],['Тип','преміальна'],['Вага упаковки',s.w],['Ґатунок','вищий'],['Вага одиниці',s.unitW+' г'],['Діаметр / довжина',s.d.replace('Ø','Ø ')],['Вид м’яса','яловичина, свинина, куряче філе']]],
+  ['Терміни зберігання',[['Термін зберігання в заморозці','270 днів за температури -18 °С'],['Термін зберігання охолодженим','5 днів за температури від 0 °С до +6 °С'],['Термін зберігання охолодженим після відкриття упаковки','2 дні за температури від 0 °С до +6 °С']]],
+  ['Склад',[['Склад','яловичина, сало бокове, філе куряче, вода питна, сіль кухонна, цукор, екстракти спецій, стабілізатор кольору. Може містити сліди молочних, яєчних продуктів, гірчиці, сої, селери, глютену'],['Тип приготування','розморожувати в холодильнику та підігрівати на контактному грилі']]],
+  ['Харчова цінність на 100 г',[['Жири','23,7 г, з них насичені жирні кислоти — 13,5 г'],['Вуглеводи','0,1 г, з них цукри — 0,1 г'],['Білки','10,1 г'],['Сіль','2 г'],['Енергетична цінність','1063,2 кДж / 254,1 ккал']]]
+];
+const REVIEWS=[
+  {n:'Вероніка Олексіївна',d:'21.10.2021',r:5,t:'Смачні сосиски, замовляла додому — хотіла спробувати декілька, але продаються тільки упаковками. Тепер розумію чому: дуже швидко закінчились) Діти просять ще, тепер беру одразу ящик, бо так вигідніше і завжди є запас у морозилці.'},
+  {n:'Александр',d:'16.10.2021',r:5,t:'Відмінні сосиски, брали для кав’ярні. Гостям дуже сподобались, краще ніж у конкурентів. Дякую! Замовляв для точки, швидко привезли, все добре запаковано і заморожено як треба, жодної розмороженої упаковки.'},
+  {n:'Вероніка Олексіївна',d:'15.10.2021',r:4,t:'Смачна випічка, завжди беру сосиску в тісті.'},
+  {n:'Катерина',d:'12.10.2021',r:5,t:'Смачні, дуже полюбляють діти. Подобається, що вони довго зберігаються. Купляла різні розміри, як на мене, 18 см — найкращі.'}
+];
+const MORE_REVIEWS=[
+  {n:'Олег',d:'05.10.2021',r:4,t:'Гарне співвідношення ціни та якості. Для хот-дог-станції — те, що треба.'},
+  {n:'Ірина',d:'01.10.2021',r:5,t:'Соковиті, не лопаються на грилі. Беру вже третій раз.'}
+];
+
+/* =========================================================
+   УТИЛІТИ
+   ========================================================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tov=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'товар':a>=2&&a<=4&&(b<12||b>14)?'товари':'товарів')};
+const money=n=>n.toLocaleString('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2});
+function paintStars(){ $$('[data-stars]').forEach(el=>{const v=+el.dataset.stars;el.innerHTML=Array.from({length:5},(_,i)=>{const id=v>=i+1?'i-star':v>i?'i-star-h':'i-star';const st=v>i?'':' style="color:#D4D2D0"';return `<svg${st}><use href="#${id}"/></svg>`}).join('')}) }
+
+let other=0, favs=0; const lines={};
+/* хедер: телефон і мова розкриваються, решта — заглушки прототипу */
+const closeDD=x=>$$('.dd.open').forEach(d=>{if(d!==x){d.classList.remove('open');$('[data-dd]',d).setAttribute('aria-expanded','false')}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dd]'),d=e.target.closest('.dd');closeDD(d);
+  if(b){const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)}
+  const st=e.target.closest('[data-stub]');if(st){closeDD();toast(st.dataset.stub==='Кошик'&&cartTotal()?`У кошику: ${cartTotal()}`:st.dataset.stub+' — заглушка прототипу')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDD()});
+addEventListener('scroll',()=>closeDD(),{passive:true});
+const cartTotal=()=>other+Object.values(lines).reduce((a,b)=>a+b,0);
+const toastEl=$('#toast');let tt;
+function toast(msg){$('#toastText').textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2800)}
+function syncBadge(){const b=$('#cartBadge'),n=cartTotal();b.textContent=n;b.classList.toggle('show',n>0);b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function addCart(n,msg){other+=n;syncBadge();toast(msg)}
+function flash(btn,html,cls='done'){if(btn._t)return;const old=btn.innerHTML;btn.classList.add(cls);if(html)btn.innerHTML=html;btn._t=setTimeout(()=>{btn.classList.remove(cls);btn.innerHTML=old;btn._t=null},1600)}
+
+/* обране (делегування) */
+document.addEventListener('click',e=>{
+  const f=e.target.closest('.fav');if(!f)return;e.preventDefault();
+  const on=!f.classList.contains('on');favs+=on?1:-1;
+  (f.dataset.fav?$$(`[data-fav="${f.dataset.fav}"]`):[f]).forEach(x=>{x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  const b=$('#favBadge');b.textContent=favs;b.classList.toggle('show',favs>0);
+  if(on)toast('Додано в обране');
+});
+
+/* =========================================================
+   КАРТКИ ТОВАРІВ
+   ========================================================= */
+/* назва бренду завжди «Mr.Grill», навіть у тексті великими літерами */
+const brand=t=>t.replace(/Mr\.Grill/g,'<span class="brand">$&</span>');
+function mini(k){const p=ITEMS[k];return `<article class="mini">
+  <button class="fav" aria-label="В обране"><svg class="icon"><use href="#i-heart"/></svg></button>
+  <div class="im"><img src="${IMG+p.img}" alt="" loading="lazy"${p.zoom?` class="zm" style="--z:${p.zoom[0]};--zc:${p.zoom[1]};--dx:${p.zoom[2]}%;--dy:${p.zoom[3]}%;--cut:${p.zoom[4]||0}%"`:''}></div>
+  <h3>${brand(p.n)}</h3>
+  <div class="row"><span class="pr ${p.red?'':'ink'}">${money(p.p)} ₴/${p.u}</span>
+  <button class="cart-ic" data-add="${k}" aria-label="Додати в кошик"><svg class="icon"><use href="#i-cart"/></svg></button></div></article>`}
+function pc(k){const p=ITEMS[k];const [i,c]=money(p.p).split(',');return `<article class="pc">
+  <button class="fav" aria-label="В обране"><svg class="icon"><use href="#i-heart"/></svg></button>
+  <div class="im"><img src="${IMG+p.img}" alt="" loading="lazy"><span class="pb"><span>${i}<sup>${c}</sup></span><small>₴/${p.u}</small></span></div>
+  <div class="bd"><h3>${brand(p.n)}</h3><div class="meta">${p.meta||'Ø30мм / 20см / 500г'}</div>
+  <button class="add" data-add="${k}"><svg class="icon"><use href="#i-cart"/></svg>Купити</button></div></article>`}
+$('#needGrid').innerHTML=NEED.map(mini).join('');
+$('#needFull').innerHTML=NEED_ALL.map(mini).join('');
+/* набір: чекбокси в панелі */
+$$('#needFull .mini').forEach((c,i)=>{const k=NEED_ALL[i];c.insertAdjacentHTML('afterbegin',`<label class="pick" aria-label="Обрати"><input type="checkbox" data-pick="${k}" ${BUNDLE.includes(k)?'checked':''}></label>`)});
+const bundleSum=keys=>keys.reduce((a,k)=>a+ITEMS[k].p,0);
+$('#needCount').textContent=NEED_ALL.length;
+function updPick(){const ks=$$('#needFull [data-pick]').filter(x=>x.checked).map(x=>x.dataset.pick);
+  $$('#needFull .mini').forEach(c=>c.classList.toggle('picked',$('[data-pick]',c).checked));
+  $('#pickCount').textContent=tov(ks.length);$('#pickSum').textContent=money(bundleSum(ks))+' ₴';$('#pickAdd').disabled=!ks.length;return ks}
+$('#needFull').addEventListener('change',updPick);updPick();
+$('#pickAdd').onclick=()=>{const ks=updPick();if(!ks.length)return;other+=ks.length;syncBadge();toast(`Додано ${tov(ks.length)} на ${money(bundleSum(ks))} ₴`);closeDrawer()};
+$('#railWith').innerHTML=WITH.map(pc).join('');
+$('#railRec').innerHTML=REC.map(pc).join('');
+$('#seen').innerHTML=SEEN.map(mini).join('');
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');if(!b)return;
+  const p=ITEMS[b.dataset.add];addCart(1,`${p.n} — додано в кошик`);
+  flash(b,b.classList.contains('add')?'<svg class="icon"><use href="#i-check"/></svg>Додано':'<svg class="icon"><use href="#i-check"/></svg>');
+});
+
+/* =========================================================
+   РОЗМІР / ФАСОВКА / КІЛЬКІСТЬ
+   ========================================================= */
+const st={size:0,pack:0,qty:1};
+function render(){
+  const s=SIZES[st.size];
+  $('#sizes').innerHTML=SIZES.map((z,i)=>`<button class="size ${i===st.size?'on':''}" role="radio" aria-checked="${i===st.size}" data-size="${i}"><b>${z.len}</b><small>${z.w} · ${z.inPack} шт</small></button>`).join('');
+  $('#packs').innerHTML=PACKS.map((p,i)=>{const pcs=packsIn(s,p)*s.inPack,sub=p.box?`${s.box} уп / ${pcs} шт`:`${pcs} шт`;
+    return `<button class="pack ${i===st.pack?'on':''}" role="radio" aria-checked="${i===st.pack}" data-pack="${i}"><span class="rad"></span><span class="nm"><span><b>${p.name}</b></span><small>${sub}</small></span><span class="pp">${money(sumP(s,p))} ₴</span></button>`}).join('');
+  const pk=PACKS[st.pack];
+  ['#pNow','#mcNow'].forEach(q=>$(q).textContent=money(s.unit)+' ₴/шт');
+  ['#pOld','#mcOld'].forEach(q=>{$(q).hidden=!s.old;$(q).textContent=s.old?money(s.old):''});
+  $('#pKg').textContent=money(s.kg)+' ₴/кг';
+  $('#mcVar').textContent=`${s.len} · ${pk.name}, ${packsIn(s,pk)*s.inPack} шт`;
+  updCTA();
+  $$('[data-pname]').forEach(el=>el.textContent=`${PRODUCT}, ${s.w}, ${s.len}`);
+  const sp=SPECS(s);
+  $('#specsFull').innerHTML=sp.map(([h,rows])=>`<h3>${h}</h3>`+rows.map(([a,b])=>`<div class="d-row"><span>${a}</span><div>${b}</div></div>`).join('')).join('');
+}
+$('#sizes').addEventListener('click',e=>{const b=e.target.closest('[data-size]');if(b){st.size=+b.dataset.size;render()}});
+$('#packs').addEventListener('click',e=>{const b=e.target.closest('[data-pack]');if(b){st.pack=+b.dataset.pack;render()}});
+const key=()=>st.size+'-'+st.pack;
+function updCTA(){
+  const s=SIZES[st.size],p=PACKS[st.pack],k=key(),inC=lines[k];
+  const q=inC||st.qty,pcs=packsIn(s,p)*s.inPack*q,sum=sumP(s,p)*q;
+  $$('[data-qty]').forEach(w=>{$('output',w).textContent=String(q).padStart(2,'0');$('[data-dec]',w).disabled=!inC&&q<=1;w.classList.toggle('in',!!inC);
+    $('[data-dec]',w).setAttribute('aria-label',inC&&q===1?'Видалити з кошика':'Менше')});
+  $$('[data-buy]').forEach(b=>{b.classList.toggle('in',!!inC);$('.b-l',b).textContent=inC?'У кошику':'Купити';$('.b-s',b).textContent=inC?'Оформити →':money(sum)+' ₴'});
+  const ic=$('#inCart');ic.classList.toggle('show',!!inC);if(inC)ic.textContent=`✓ ${p.name} × ${inC} (${pcs} шт) у кошику на ${money(sum)} ₴`;
+}
+function step(d){const k=key();
+  if(lines[k]){lines[k]+=d;if(lines[k]<=0){delete lines[k];toast('Товар видалено з кошика')}syncBadge()}
+  else st.qty=Math.max(1,Math.min(99,st.qty+d));
+  updCTA()}
+$$('[data-qty]').forEach(w=>{$('[data-dec]',w).onclick=()=>step(-1);$('[data-inc]',w).onclick=()=>step(1)});
+$$('[data-buy]').forEach(b=>b.addEventListener('click',()=>{
+  const k=key();if(lines[k]){toast('Перехід до оформлення замовлення (прототип)');return}
+  const s=SIZES[st.size],p=PACKS[st.pack],pcs=packsIn(s,p)*s.inPack*st.qty;
+  lines[k]=st.qty;st.qty=1;syncBadge();updCTA();
+  toast(`${p.name} × ${lines[k]} (${pcs} шт) — ${money(sumP(s,p)*lines[k])} ₴ додано в кошик`);
+}));
+render();paintStars();
+
+/* =========================================================
+   ГАЛЕРЕЯ (стрілки, мініатюри, крапки, свайп, клавіатура)
+   ========================================================= */
+(()=>{
+  const track=$('#gTrack'),n=track.children.length,thumbs=$$('#gThumbs .g-thumb'),dots=$$('#gDots i');let i=0;
+  function go(k){i=Math.max(0,Math.min(n-1,k));window.gIndex=i;$('#gZoom').style.display=track.children[i].querySelector(':scope > img')?'':'none';track.style.transform=`translateX(${-i*100}%)`;
+    thumbs.forEach((t,j)=>t.classList.toggle('on',j===i));dots.forEach((d,j)=>d.classList.toggle('on',j===i));
+    $('#gPrev').disabled=i===0;$('#gNext').disabled=i===n-1}
+  $('#gPrev').onclick=()=>go(i-1);$('#gNext').onclick=()=>go(i+1);
+  thumbs.forEach((t,j)=>t.onclick=()=>go(j));
+  $('#gallery').tabIndex=0;
+  $('#gallery').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1)});
+  let x0=null,y0=0;const stg=$('#gStage');
+  stg.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  stg.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(i+(dx<0?1:-1));x0=null});
+  /* відео з YouTube вантажиться лише після кліку */
+  const vb=$('#vb'),closeV=()=>{if(!vb.classList.contains('open'))return;vb.classList.remove('open');$('#vbF').innerHTML='';document.body.classList.remove('lock');$('#gVideo').focus()};
+  $('#gVideo').onclick=()=>{$('#vbF').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1&rel=0&hl=uk" title="Інструкція з приготування хот-догів на контактному грилі" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    vb.classList.add('open');document.body.classList.add('lock');$('#vbX').focus()};
+  $('#vbX').onclick=closeV;vb.addEventListener('click',e=>{if(e.target===vb)closeV()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeV()});
+  go(0);
+})();
+
+/* =========================================================
+   КАРУСЕЛІ
+   ========================================================= */
+$$('.arrows').forEach(a=>{
+  const rail=document.getElementById(a.dataset.for),[prev,next]=$$('button',a);
+  const upd=()=>{prev.disabled=rail.scrollLeft<=2;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;a.classList.toggle('off',rail.scrollWidth<=rail.clientWidth+2)}; /* усе вмістилося — стрілки не потрібні */
+  a.addEventListener('click',e=>{const b=e.target.closest('[data-dir]');if(b)rail.scrollBy({left:+b.dataset.dir*rail.clientWidth*.8})});
+  rail.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+});
+
+/* =========================================================
+   ВІДГУКИ
+   ========================================================= */
+function rvHTML(r,isNew){const long=r.t.length>140;return `<article class="rv ${isNew?'new':''}"><div class="rv-top"><span>${r.n}</span><time>${r.d}</time></div>
+  <span class="stars" data-stars="${r.r}"></span><p class="${long?'clip':''}">${r.t}</p>${long?'<button class="more">Читати далі</button>':''}</article>`}
+$('#rvList').innerHTML=REVIEWS.map(r=>rvHTML(r)).join('');paintStars();
+$('#rvList').addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const p=b.previousElementSibling;const open=p.classList.toggle('clip');b.textContent=open?'Читати далі':'Згорнути'});
+$('#moreRv').onclick=function(){$('#rvList').insertAdjacentHTML('beforeend',MORE_REVIEWS.map(r=>rvHTML(r,true)).join(''));paintStars();this.remove()};
+
+/* форма відгуку */
+let rate=5;const rin=$('#rateIn');
+rin.innerHTML=Array.from({length:5},(_,i)=>`<button type="button" data-r="${i+1}" aria-label="${i+1} з 5"><svg><use href="#i-star"/></svg></button>`).join('');
+const paintRate=v=>$$('button',rin).forEach((b,i)=>b.classList.toggle('on',i<v));paintRate(rate);
+rin.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){rate=+b.dataset.r;paintRate(rate)}});
+rin.addEventListener('mouseover',e=>{const b=e.target.closest('[data-r]');if(b)paintRate(+b.dataset.r)});
+rin.addEventListener('mouseleave',()=>paintRate(rate));
+$('#rvForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const d=new Date();
+  $('#rvList').insertAdjacentHTML('afterbegin',rvHTML({n:f.name.value,d:d.toLocaleDateString('uk-UA'),r:rate,t:f.text.value},true));paintStars();
+  $('#rvCount').textContent=+$('#rvCount').textContent+1;f.reset();rate=5;paintRate(5);closeDrawer();toast('Дякуємо! Відгук опубліковано');
+  setTimeout(()=>$('#reviews').scrollIntoView(),350)});
+
+/* =========================================================
+   БІЧНІ ПАНЕЛІ (drawer)
+   ========================================================= */
+const ov=$('#ov');let cur=null,lastFocus=null;
+function setTab(t){$$('#d-info .d-tab').forEach(b=>{b.classList.toggle('on',b.dataset.tab===t);b.setAttribute('aria-selected',b.dataset.tab===t)});$$('#d-info .d-panel').forEach(p=>{p.hidden=p.dataset.panel!==t;p.scrollTop=0})}
+$$('#d-info .d-tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function openDrawer(id){
+  if(id==='specs'||id==='desc'||id==='reviews'){setTab(id);id='info'}
+  closeDrawer(true);cur=$('#d-'+id);lastFocus=document.activeElement;
+  cur.classList.add('open');ov.classList.add('open');document.body.classList.add('lock');
+  $$('.d-body',cur).forEach(b=>b.scrollTop=0);
+  setTimeout(()=>cur&&cur.querySelector('.d-x').focus(),50);
+}
+function closeDrawer(silent){if(!cur)return;cur.classList.remove('open');ov.classList.remove('open');document.body.classList.remove('lock');cur=null;if(!silent&&lastFocus)lastFocus.focus()}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();openDrawer(o.dataset.open)}if(e.target.closest('[data-close]'))closeDrawer()});
+ov.onclick=()=>closeDrawer();
+document.addEventListener('keydown',e=>{
+  if(!cur)return;
+  if(e.key==='Escape')closeDrawer();
+  if(e.key==='Tab'){const f=$$('button,a,input,textarea',cur).filter(x=>!x.disabled&&x.offsetParent);const a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
+/* свайп вниз для закриття листа на мобільному */
+$$('.drawer').forEach(d=>{let y0=null;const h=$('.d-head',d),g=$('.d-grab',d);
+  [h,g].forEach(el=>{el.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+  el.addEventListener('touchmove',e=>{if(y0===null)return;const dy=Math.max(0,e.touches[0].clientY-y0);d.style.transition='none';d.style.transform=`translateY(${dy}px)`},{passive:true});
+  el.addEventListener('touchend',e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;d.style.transition='';d.style.transform='';if(dy>90)closeDrawer();y0=null})})});
+
+/* відгуки в панелі */
+$('#rvMini').innerHTML=REVIEWS.slice(0,3).map(r=>`<div class="rv-mini"><b>${r.n}</b><span class="stars" data-stars="${r.r}"></span><p>${r.t}</p></div>`).join('');paintStars();
+$('#allRv').onclick=()=>{closeDrawer(true);setTimeout(()=>$('#reviews').scrollIntoView({behavior:'smooth'}),300)};
+
+/* збільшення фото (лайтбокс) */
+(()=>{const imgs=$$('#gTrack .g-slide > img').map(i=>i.src);let i=0;const lb=$('#lb');
+  const show=k=>{i=(k+imgs.length)%imgs.length;$('#lbImg').src=imgs[i];$('#lbC').textContent=`${i+1} / ${imgs.length}`};
+  const open=k=>{show(k);lb.classList.add('open');document.body.classList.add('lock');$('#lbX').focus()};
+  const close=()=>{lb.classList.remove('open');if(!cur)document.body.classList.remove('lock')};
+  $$('#gTrack .g-slide > img').forEach((im,k)=>im.addEventListener('click',()=>open(k)));
+  $('#gZoom').onclick=()=>open(window.gIndex<imgs.length?window.gIndex:0);
+  $('#lbX').onclick=close;$('#lbP').onclick=()=>show(i-1);$('#lbN').onclick=()=>show(i+1);
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+  let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));else if(e.target===lb)close();x0=null});
+})();
+
+/* градієнт-підказка внизу колонок, поки є що гортати */
+$$('.scrolly').forEach(c=>{const u=()=>c.classList.toggle('more',getComputedStyle(c).overflowY==='auto'&&c.scrollTop+c.clientHeight<c.scrollHeight-4);c.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);new ResizeObserver(u).observe(c);u()});
+
+/* міні-картка: повернення до вибору розміру й фасовки */
+$$('[data-top]').forEach(b=>b.onclick=()=>scrollTo({top:0}));
+/* тінь хедера */
+addEventListener('scroll',()=>$('#header').classList.toggle('scrolled',scrollY>10),{passive:true});
+</script>
+</body>
+</html>
